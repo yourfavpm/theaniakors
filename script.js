@@ -207,6 +207,34 @@ document.addEventListener('keydown', (e) => {
 const bgAudio = document.getElementById('bgAudio');
 bgAudio.volume = 0.45;
 let musicOn = false;
+
+async function startAudioOnLoad() {
+  try {
+    bgAudio.muted = false;
+    await bgAudio.play();
+    musicOn = true;
+    document.getElementById('musicToggle').classList.remove('paused');
+  } catch (err) {
+    try {
+      bgAudio.muted = true;
+      await bgAudio.play();
+      musicOn = true;
+      document.getElementById('musicToggle').classList.remove('paused');
+      window.setTimeout(() => {
+        bgAudio.muted = false;
+      }, 120);
+    } catch (fallbackErr) {
+      bgAudio.muted = false;
+      musicOn = false;
+      document.getElementById('musicToggle').classList.add('paused');
+    }
+  }
+}
+
+window.addEventListener('load', () => {
+  startAudioOnLoad();
+});
+
 function toggleMusic() {
   musicOn = !musicOn;
   document.getElementById('musicToggle').classList.toggle('paused', !musicOn);
