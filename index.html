@@ -11,8 +11,15 @@
 <body>
 
 <div id="loader">
-  <div class="loader-mono">Two hearts, one thread</div>
-  <div class="loader-line"></div>
+  <div class="loader-card">
+    <div class="loader-mono">Two hearts, one thread</div>
+    <button type="button" class="loader-start" id="startButton" aria-label="Start the experience">
+      <span class="loader-start-icon" aria-hidden="true">▶</span>
+      <span class="loader-start-text">Tap to enter</span>
+    </button>
+    <div class="loader-line"></div>
+    <div class="loader-hint">Play the song and step into the story</div>
+  </div>
 </div>
 
 <svg class="thread-cursor"><path id="threadPath" d=""></path></svg>
@@ -52,7 +59,8 @@
       <li><a href="#rsvp">RSVP</a></li>
     </ul>
     <div class="mobile-menu-footer">
-      <span>Dates yet to be announced</span>
+      <span>December 18, 2026</span>
+      <span>August 14-16, 2027</span>
       <span>#BecomingTheAniakors</span>
     </div>
   </div>
@@ -67,7 +75,7 @@
     <span class="hero-amp">&amp;</span>
     <span class="n2">Daniel</span>
   </h1>
-  <p class="hero-sub">DATES YET TO BE ANNOUNCED &nbsp;·&nbsp; NIGERIA</p>
+  <p class="hero-sub">DECEMBER 18, 2026 &nbsp;·&nbsp; AUGUST 14–16, 2027 &nbsp;·&nbsp; NIGERIA</p>
   <div class="hero-scroll">
     <div class="hero-scroll-line"></div>
     <div class="hero-scroll-text">Begin the story</div>
@@ -118,8 +126,8 @@
       <div class="act-card reveal reveal-delay-1">
         <div class="act-roman">Act I</div>
         <h3>The Court Wedding</h3>
-        <div class="act-date">Date yet to be announced</div>
-        <div class="act-count" data-countdown="">
+        <div class="act-date">Friday · December 18, 2026</div>
+        <div class="act-count" data-countdown="2026-12-18T09:00:00">
           <div class="unit"><div class="num">--</div><div class="lbl">Days</div></div>
           <div class="unit"><div class="num">--</div><div class="lbl">Hrs</div></div>
           <div class="unit"><div class="num">--</div><div class="lbl">Min</div></div>
@@ -134,8 +142,8 @@
       <div class="act-card reveal reveal-delay-2">
         <div class="act-roman">Act II</div>
         <h3>The Traditional Wedding</h3>
-        <div class="act-date">Date yet to be announced</div>
-        <div class="act-count" data-countdown="">
+        <div class="act-date">Saturday · August 14, 2027</div>
+        <div class="act-count" data-countdown="2027-08-14T10:00:00">
           <div class="unit"><div class="num">--</div><div class="lbl">Days</div></div>
           <div class="unit"><div class="num">--</div><div class="lbl">Hrs</div></div>
           <div class="unit"><div class="num">--</div><div class="lbl">Min</div></div>
@@ -150,8 +158,8 @@
       <div class="act-card reveal reveal-delay-3">
         <div class="act-roman">Act III</div>
         <h3>White Wedding & Reception</h3>
-        <div class="act-date">Date yet to be announced</div>
-        <div class="act-count" data-countdown="">
+        <div class="act-date">Monday · August 16, 2027</div>
+        <div class="act-count" data-countdown="2027-08-16T10:00:00">
           <div class="unit"><div class="num">--</div><div class="lbl">Days</div></div>
           <div class="unit"><div class="num">--</div><div class="lbl">Hrs</div></div>
           <div class="unit"><div class="num">--</div><div class="lbl">Min</div></div>
@@ -277,9 +285,9 @@
       <div class="field">
         <label>Which celebration(s) will you attend?</label>
         <div class="events-select">
-          <div class="event-chip" data-chip>Court Wedding</div>
-          <div class="event-chip" data-chip>Traditional</div>
-          <div class="event-chip" data-chip>White Wedding & Reception</div>
+          <div class="event-chip" data-chip>Court Wedding — Dec 18</div>
+          <div class="event-chip" data-chip>Traditional — Aug 14</div>
+          <div class="event-chip" data-chip>White Wedding & Reception — Aug 16</div>
         </div>
       </div>
 
@@ -363,13 +371,13 @@
 
 <footer>
 <div class="footer-mark">Benita & Daniel</div>
-  <div class="footer-tag">DATES YET TO BE ANNOUNCED</div>
+  <div class="footer-tag">DECEMBER 18, 2026 &nbsp;·&nbsp; AUGUST 14–16, 2027</div>
   <div class="footer-hash">#BecomingTheAniakors</div>
   <div class="footer-line"></div>
   <div class="footer-credit">With love, always. See you at the celebration.</div>
 </footer>
 
-<audio id="bgAudio" src="./assets/wedding-song.mp3" loop preload="auto" autoplay playsinline></audio>
+<audio id="bgAudio" src="./assets/wedding-song.mp3" loop preload="auto" playsinline></audio>
 <div class="music-toggle paused" id="musicToggle" onclick="toggleMusic()">
   <div class="bars"><div class="bar"></div><div class="bar"></div><div class="bar"></div></div>
 </div>

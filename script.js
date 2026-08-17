@@ -1,7 +1,6 @@
-// Loader
-window.addEventListener('load', () => {
-  setTimeout(() => document.getElementById('loader').classList.add('hide'), 1800);
-});
+// Loader / start gate
+const loader = document.getElementById('loader');
+const startButton = document.getElementById('startButton');
 
 // Custom thread cursor
 const dot = document.getElementById('threadDot');
@@ -207,8 +206,13 @@ document.addEventListener('keydown', (e) => {
 const bgAudio = document.getElementById('bgAudio');
 bgAudio.volume = 0.45;
 let musicOn = false;
+let experienceStarted = false;
 
-async function startAudioOnLoad() {
+async function startExperience() {
+  if (experienceStarted) return;
+  experienceStarted = true;
+  startButton.classList.add('loading');
+  startButton.setAttribute('aria-busy', 'true');
   try {
     bgAudio.muted = false;
     await bgAudio.play();
@@ -229,11 +233,10 @@ async function startAudioOnLoad() {
       document.getElementById('musicToggle').classList.add('paused');
     }
   }
+  loader.classList.add('hide');
 }
 
-window.addEventListener('load', () => {
-  startAudioOnLoad();
-});
+startButton.addEventListener('click', startExperience);
 
 function toggleMusic() {
   musicOn = !musicOn;
