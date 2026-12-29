@@ -24,6 +24,8 @@ theaniakors/
 - **Text content** (names, dates, wedding party, FAQ answers, registry links) → `index.html`
 - **Wedding party names and roles** → the `party-list` blocks in `index.html`. Add a person by copying one `<li class="party-person">` and changing the initial and the name. Give someone a title by adding `lead` to the class and a `<span class="person-role">` line
 - **The envelope opener** (letter wording, the B&D monogram on the seal, the hint text) → the `#loader` block at the top of `index.html`
+- **Animations** → the MOTION block at the bottom of `style.css` and the MOTION block at the bottom of `script.js`. Every animation is switched off automatically for anyone with reduced motion turned on in their system settings
+- **Falling petals** → `sowPetals()` in `script.js`. Change `count` for more or fewer, or the opacity range on `--peak`
 - **Colors, fonts, spacing, animations** → `style.css` (the Ivory to Burgundy palette is defined at the very top under `:root`; the old plum/rose/gold names are kept as aliases so older rules still work)
 - **The envelope animation** (flap, seal, letter rise) → the "Envelope opener" block near the top of `style.css`
 - **Florals** → the `<svg class="bot-defs">` sprite at the top of `index.html` holds four shapes: `bot-sprig`, `bot-rose`, `bot-bloom` and `bot-branch`. Drop one anywhere with `<svg class="..."><use href="#bot-sprig"></use></svg>`. Colours and placements live in the BOTANICALS block in `style.css`
@@ -33,7 +35,8 @@ theaniakors/
 
 ## Notes
 - The landing page is now an envelope with a burgundy wax seal. Clicking the seal starts the music, opens the flap, lifts the invitation out, and hands over to the page. The page is locked from scrolling until the seal is broken.
-- The palette follows the Ivory to Burgundy moodboard: ivory, bone, sage, olive, deep olive, rosewood, burgundy and deep wine, with brass as the only metal.
+- The palette follows the Ivory to Burgundy moodboard: ivory, bone, sage, olive, deep olive, rosewood, burgundy and deep wine, with brass as the only metal. Ivory is the ground, sage carries the middle of the page as a real surface colour (FAQ, guestbook, gallery band, party panels, registry cards, form rules), and burgundy anchors the hero, the save-the-dates and the footer.
+- Motion: a sage-to-burgundy scroll progress bar, a nav that tucks away going down and returns going up, a slow drift on the hero photograph, headings that arrive word by word, lists that arrive one item at a time, foliage that sways, petals drifting down the page, and countdown digits that tick over when they change.
 - Dates: court wedding Saturday 20 March 2027, then igba nkwu, white wedding and reception all on Saturday 14 August 2027 at one venue in Lagos.
 - The RSVP form and guestbook currently only work *within a single browser session* — refreshing the page resets them. They are not yet connected to a database, so responses aren't saved anywhere permanent.
 - The wedding party is a roster of names with initial medallions, not photos. Amara Okoye and Steve get the lead treatment as Chief Bridesmaid and Best Man.

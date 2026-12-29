@@ -1682,3 +1682,245 @@
   .bot-gate { opacity: 0.42; }
   .bot-gate .bot-leaf path { fill: #B9C0A6; }
   .bot-gate .bot-stem { stroke: #9BA68A; }
+
+  /* ============================================================
+     SAGE AS A SURFACE
+     Ivory is the ground, burgundy is the anchor, and sage now
+     carries the middle of the page instead of hinting at it.
+     ============================================================ */
+  :root {
+    --sage-mist: #E7EBE0;   /* sage laid over ivory, for surfaces */
+    --sage-tint: #D5DCC8;   /* stronger, for bands and borders */
+    --sage-deep: #7E8A6B;   /* dark enough to read as text */
+  }
+
+  /* --- Sage sections --- */
+  .faq {
+    background:
+      radial-gradient(ellipse at 15% 0%, rgba(168,176,150,0.22), transparent 55%),
+      var(--sage-mist);
+  }
+  .faq-item { border-bottom-color: rgba(126,138,107,0.28); }
+  .faq-icon { color: var(--olive); }
+  .faq-q h3 { color: var(--olive-deep); }
+
+  .guestbook {
+    background: linear-gradient(180deg, var(--ivory) 0%, var(--sage-mist) 100%);
+  }
+  .gb-note {
+    background: rgba(255,255,255,0.72);
+    border-color: rgba(126,138,107,0.26);
+  }
+
+  .gallery {
+    background:
+      linear-gradient(180deg, var(--ivory) 0%, var(--sage-mist) 48%, var(--ivory) 100%);
+  }
+  .g-item span { color: var(--sage-mist); }
+
+  /* --- Sage panels behind the wedding party columns --- */
+  .party-cols > div {
+    background: linear-gradient(170deg, rgba(231,235,224,0.9) 0%, rgba(213,220,200,0.55) 100%);
+    border: 1px solid rgba(126,138,107,0.22);
+    border-radius: 14px;
+    padding: 2rem 1.4rem 1.6rem;
+  }
+  .party-person { border-bottom-color: rgba(126,138,107,0.22); }
+  .party-person:hover { background: rgba(255,255,255,0.55); }
+  .person-mark {
+    background: linear-gradient(140deg, var(--sage), #C3CBB2);
+    border-color: rgba(126,138,107,0.5);
+  }
+  .party-col-label { color: var(--olive-deep); }
+
+  /* --- Registry cards on sage --- */
+  .reg-card {
+    background: linear-gradient(170deg, rgba(231,235,224,0.85), rgba(213,220,200,0.5));
+    border-color: rgba(126,138,107,0.32);
+  }
+  .reg-card:hover {
+    background: linear-gradient(170deg, rgba(231,235,224,1), rgba(213,220,200,0.75));
+    border-color: var(--burgundy);
+  }
+
+  /* --- RSVP: sage rules and chips, burgundy only when chosen --- */
+  .rsvp {
+    background:
+      radial-gradient(ellipse at 85% 10%, rgba(168,176,150,0.20), transparent 56%),
+      var(--ivory);
+  }
+  .field input, .field select, .field textarea, .gb-form input, .gb-form textarea {
+    border-color: rgba(126,138,107,0.45) !important;
+  }
+  .field label { color: var(--olive); }
+  .event-chip {
+    border-color: rgba(126,138,107,0.5);
+    background: rgba(231,235,224,0.5);
+  }
+  .event-chip:hover { background: rgba(213,220,200,0.8); }
+
+  /* --- Sage inside the burgundy blocks, so the three colours mix --- */
+  .acts { position: relative; overflow: hidden; }
+  .acts .bot-corner {
+    opacity: 0.17;
+    width: clamp(200px, 26vw, 380px);
+    height: clamp(180px, 23vw, 342px);
+  }
+  .acts .bot-corner .bot-leaf path { fill: #B9C0A6; }
+  .acts .bot-corner .bot-stem { stroke: #9BA68A; }
+  .acts .bot-corner .bot-bud { fill: var(--rose-soft); }
+  .act-count .lbl { color: rgba(185,192,166,0.78); }
+  .act-card[data-act="court"] {
+    border-color: rgba(168,176,150,0.42);
+    background: linear-gradient(170deg, rgba(95,107,74,0.20) 0%, rgba(74,18,32,0.82) 100%);
+  }
+  .act-card[data-act="court"]:hover {
+    background: linear-gradient(170deg, rgba(95,107,74,0.30) 0%, rgba(74,18,32,0.86) 100%);
+  }
+  .act-card[data-act="court"] .act-date { color: #C3CBB2; }
+  .act-schedule .ord { color: var(--sage); }
+
+  /* Foliage reads as green now, not as a smudge */
+  .bot-corner { opacity: 0.30; }
+  .bot-leaf path { fill: var(--sage); }
+  .bot-stem { stroke: var(--sage-deep); }
+
+  /* A thin sage rule where two light sections meet */
+  .party, .gallery, .registry, .rsvp, .guestbook { border-top: 1px solid rgba(126,138,107,0.20); }
+
+  /* ============================================================
+     MOTION
+     Everything here is switched off under prefers-reduced-motion,
+     at the bottom of this block.
+     ============================================================ */
+
+  /* --- Scroll progress, sage running into burgundy --- */
+  .scroll-progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--sage), var(--olive), var(--rosewood), var(--burgundy));
+    z-index: 600;
+    pointer-events: none;
+    transition: width 0.12s linear;
+  }
+
+  /* --- Nav tucks away on the way down, returns on the way up --- */
+  nav {
+    transition: padding 0.4s ease, transform 0.5s cubic-bezier(0.16,1,0.3,1);
+  }
+  nav.nav-hidden { transform: translateY(-110%); }
+
+  /* --- Hero: a slow drift on the photograph --- */
+  .hero-bg {
+    animation: heroDrift 26s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+  @keyframes heroDrift {
+    from { transform: scale(1.04) translate(0, 0); }
+    to   { transform: scale(1.13) translate(-1.2%, -1.6%); }
+  }
+
+  /* --- Headings arrive word by word --- */
+  .word {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(26px) rotate(1.5deg);
+    transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
+    transition-delay: calc(var(--w, 0) * 70ms);
+  }
+  .in .word, .word.in { opacity: 1; transform: translateY(0) rotate(0deg); }
+
+  /* --- Children arrive one after another --- */
+  .stagger > * {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.75s cubic-bezier(0.16,1,0.3,1), transform 0.75s cubic-bezier(0.16,1,0.3,1);
+    transition-delay: calc(var(--i, 0) * 80ms);
+  }
+  .stagger.in > * { opacity: 1; transform: translateY(0); }
+
+  /* --- Foliage sways. Flips use the scale property so rotate stays free --- */
+  .bot-corner, .bot-gate {
+    transform-origin: bottom center;
+    animation: sway 11s ease-in-out infinite alternate;
+  }
+  .bot-corner-tr { transform: none; scale: -1 1; }
+  .bot-corner-bl { transform: none; scale: 1 -1; }
+  .bot-corner-br { transform: none; scale: -1 -1; }
+  .bot-gate-right { transform: none; scale: -1 1; }
+  .bot-corner-tl, .bot-gate-left { animation-delay: -4s; }
+  .bot-corner-br, .bot-gate-right { animation-delay: -7s; }
+  @keyframes sway {
+    from { rotate: -1.4deg; }
+    to   { rotate: 1.6deg; }
+  }
+
+  /* --- The ornament blooms turn very slowly --- */
+  .bot-rule-bloom { animation: bloomTurn 40s linear infinite; }
+  @keyframes bloomTurn { to { rotate: 360deg; } }
+
+  /* --- Petals drifting down the page --- */
+  .petal-field {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 420;
+    overflow: hidden;
+  }
+  .petal {
+    position: absolute;
+    top: -8vh;
+    opacity: 0;
+    animation: petalFall linear infinite;
+    will-change: transform;
+  }
+  .petal svg { width: 100%; height: 100%; display: block; }
+  .petal .bot-leaf path { fill: var(--sage); }
+  .petal.rose .bot-petal ellipse { fill: var(--rosewood); }
+  @keyframes petalFall {
+    0%   { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+    8%   { opacity: var(--peak, 0.3); }
+    50%  { transform: translate3d(5vw, 50vh, 0) rotate(190deg); }
+    92%  { opacity: var(--peak, 0.3); }
+    100% { transform: translate3d(-3vw, 112vh, 0) rotate(400deg); opacity: 0; }
+  }
+
+  /* --- Countdown digits tick over --- */
+  .act-count .num { display: inline-block; }
+  .act-count .num.tick { animation: numTick 0.6s cubic-bezier(0.16,1,0.3,1); }
+  @keyframes numTick {
+    0%   { transform: translateY(0); opacity: 1; }
+    40%  { transform: translateY(-10px); opacity: 0; }
+    60%  { transform: translateY(10px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+
+  /* --- A new blessing lands softly --- */
+  .gb-note.just-added { animation: notePop 0.75s cubic-bezier(0.16,1,0.3,1); }
+  @keyframes notePop {
+    from { opacity: 0; transform: translateY(-14px) scale(0.96); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* --- Gallery tiles lift --- */
+  .g-item { transition: transform 0.6s cubic-bezier(0.16,1,0.3,1), box-shadow 0.6s ease; }
+  .g-item:hover { transform: translateY(-6px) scale(1.012); box-shadow: 0 24px 50px rgba(74,18,32,0.22); }
+
+  /* --- Buttons --- */
+  .rsvp-submit, .gb-form button {
+    transition: transform 0.4s cubic-bezier(0.16,1,0.3,1), background 0.4s ease, box-shadow 0.4s ease;
+  }
+  .rsvp-submit:hover, .gb-form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 32px rgba(74,18,32,0.26);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-bg, .bot-corner, .bot-gate, .bot-rule-bloom, .petal-field { animation: none !important; }
+    .petal-field { display: none; }
+    .word, .stagger > * { opacity: 1; transform: none; transition: none; }
+    .act-count .num.tick { animation: none; }
+    nav.nav-hidden { transform: none; }
+  }
