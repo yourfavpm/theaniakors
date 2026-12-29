@@ -10,15 +10,100 @@
 </head>
 <body>
 
+<svg class="bot-defs" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- A sprig: arching stem with lens-shaped leaves -->
+    <symbol id="bot-sprig" viewBox="0 0 130 64">
+      <path class="bot-stem" d="M4 60 C 34 56 64 44 126 10"/>
+      <g class="bot-leaf">
+        <path d="M0 0 C6 -8 17 -8 23 0 C17 8 6 8 0 0 Z" transform="translate(16,53) rotate(-14)"/>
+        <path d="M0 0 C6 -8 17 -8 23 0 C17 8 6 8 0 0 Z" transform="translate(24,58) rotate(26) scale(0.82)"/>
+        <path d="M0 0 C6 -8 17 -8 23 0 C17 8 6 8 0 0 Z" transform="translate(44,46) rotate(-20)"/>
+        <path d="M0 0 C6 -8 17 -8 23 0 C17 8 6 8 0 0 Z" transform="translate(52,51) rotate(22) scale(0.78)"/>
+        <path d="M0 0 C6 -8 17 -8 23 0 C17 8 6 8 0 0 Z" transform="translate(72,34) rotate(-26) scale(0.94)"/>
+        <path d="M0 0 C6 -8 17 -8 23 0 C17 8 6 8 0 0 Z" transform="translate(80,39) rotate(18) scale(0.7)"/>
+        <path d="M0 0 C6 -8 17 -8 23 0 C17 8 6 8 0 0 Z" transform="translate(99,20) rotate(-32) scale(0.82)"/>
+      </g>
+      <circle class="bot-bud" cx="124" cy="10" r="3.2"/>
+    </symbol>
+
+    <!-- A single-line rose, drawn as an open spiral -->
+    <symbol id="bot-rose" viewBox="0 0 64 64">
+      <g class="bot-draw">
+        <path d="M32 56 C16 56 6 45 6 31 C6 16 18 5 33 5 C47 5 58 15 58 28 C58 38 50 46 40 46 C31 46 24 39 24 30 C24 22 30 16 38 16 C44 16 49 21 49 27 C49 32 45 36 40 36 C37 36 34 33 34 30"/>
+        <path d="M32 56 C32 60 31 62 29 64"/>
+      </g>
+    </symbol>
+
+    <!-- A five-petal bloom for small accents -->
+    <symbol id="bot-bloom" viewBox="0 0 64 64">
+      <g class="bot-petal">
+        <ellipse cx="32" cy="16" rx="7.5" ry="13"/>
+        <ellipse cx="32" cy="16" rx="7.5" ry="13" transform="rotate(72 32 32)"/>
+        <ellipse cx="32" cy="16" rx="7.5" ry="13" transform="rotate(144 32 32)"/>
+        <ellipse cx="32" cy="16" rx="7.5" ry="13" transform="rotate(216 32 32)"/>
+        <ellipse cx="32" cy="16" rx="7.5" ry="13" transform="rotate(288 32 32)"/>
+      </g>
+      <circle class="bot-heart" cx="32" cy="32" r="6"/>
+    </symbol>
+
+    <!-- A fuller branch for section corners -->
+    <symbol id="bot-branch" viewBox="0 0 200 180">
+      <path class="bot-stem" d="M8 174 C44 150 70 112 86 70 C96 42 112 20 150 6"/>
+      <path class="bot-stem" d="M62 124 C84 116 104 100 118 78"/>
+      <path class="bot-stem" d="M88 66 C110 68 134 60 156 42"/>
+      <g class="bot-leaf">
+        <path d="M0 0 C7 -10 20 -10 27 0 C20 10 7 10 0 0 Z" transform="translate(28,150) rotate(-36)"/>
+        <path d="M0 0 C7 -10 20 -10 27 0 C20 10 7 10 0 0 Z" transform="translate(42,158) rotate(16) scale(0.8)"/>
+        <path d="M0 0 C7 -10 20 -10 27 0 C20 10 7 10 0 0 Z" transform="translate(58,120) rotate(-28)"/>
+        <path d="M0 0 C7 -10 20 -10 27 0 C20 10 7 10 0 0 Z" transform="translate(92,104) rotate(-6) scale(0.86)"/>
+        <path d="M0 0 C7 -10 20 -10 27 0 C20 10 7 10 0 0 Z" transform="translate(80,74) rotate(-52) scale(0.9)"/>
+        <path d="M0 0 C7 -10 20 -10 27 0 C20 10 7 10 0 0 Z" transform="translate(118,70) rotate(-14) scale(0.82)"/>
+        <path d="M0 0 C7 -10 20 -10 27 0 C20 10 7 10 0 0 Z" transform="translate(104,36) rotate(-48) scale(0.78)"/>
+        <path d="M0 0 C7 -10 20 -10 27 0 C20 10 7 10 0 0 Z" transform="translate(140,30) rotate(-20) scale(0.7)"/>
+      </g>
+      <circle class="bot-bud" cx="150" cy="6" r="5"/>
+      <circle class="bot-bud" cx="156" cy="42" r="4"/>
+      <circle class="bot-bud" cx="118" cy="78" r="3.4"/>
+    </symbol>
+  </defs>
+</svg>
+
 <div id="loader">
-  <div class="loader-card">
-    <div class="loader-mono">Two hearts, one thread</div>
-    <button type="button" class="loader-start" id="startButton" aria-label="Start the experience">
-      <span class="loader-start-icon" aria-hidden="true">▶</span>
-      <span class="loader-start-text">Tap to enter</span>
-    </button>
-    <div class="loader-line"></div>
-    <div class="loader-hint">Play the song and step into the story</div>
+  <svg class="bot-gate bot-gate-left" aria-hidden="true"><use href="#bot-branch"></use></svg>
+  <svg class="bot-gate bot-gate-right" aria-hidden="true"><use href="#bot-branch"></use></svg>
+
+  <div class="env-stage">
+    <div class="envelope" id="envelope">
+      <div class="env-back"></div>
+
+      <div class="env-letter">
+        <svg class="letter-bloom" aria-hidden="true"><use href="#bot-rose"></use></svg>
+        <div class="letter-eyebrow">The wedding of</div>
+        <div class="letter-names">Benita <em>&amp;</em> Daniel</div>
+        <div class="letter-dates">20 March &nbsp;·&nbsp; 14 August 2027</div>
+        <div class="letter-rule"></div>
+      </div>
+
+      <div class="env-front">
+        <svg class="env-creases" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 0 L150 112 L300 0"></path>
+          <path d="M0 200 L150 112"></path>
+          <path d="M300 200 L150 112"></path>
+        </svg>
+      </div>
+
+      <div class="env-flap"></div>
+
+      <button type="button" class="env-seal" id="envSeal" aria-label="Break the seal and open the invitation">
+        <span class="seal-mono">B&amp;D</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="env-hint" id="envHint">
+    Break the seal
+    <small>Sound on, and the story begins</small>
   </div>
 </div>
 
@@ -59,8 +144,8 @@
       <li><a href="#rsvp">RSVP</a></li>
     </ul>
     <div class="mobile-menu-footer">
-      <span>December 18, 2026</span>
-      <span>August 14-16, 2027</span>
+      <span>March 20, 2027</span>
+      <span>August 14, 2027</span>
       <span>#BecomingTheAniakors</span>
     </div>
   </div>
@@ -75,7 +160,7 @@
     <span class="hero-amp">&amp;</span>
     <span class="n2">Daniel</span>
   </h1>
-  <p class="hero-sub">DECEMBER 18, 2026 &nbsp;·&nbsp; AUGUST 14–16, 2027 &nbsp;·&nbsp; NIGERIA</p>
+  <p class="hero-sub">MARCH 20, 2027 &nbsp;·&nbsp; AUGUST 14, 2027 &nbsp;·&nbsp; LAGOS, NIGERIA</p>
   <div class="hero-scroll">
     <div class="hero-scroll-line"></div>
     <div class="hero-scroll-text">Begin the story</div>
@@ -84,17 +169,23 @@
 
 <!-- OUR STORY -->
 <section class="story" id="story">
+  <svg class="bot-corner bot-corner-tl" aria-hidden="true"><use href="#bot-branch"></use></svg>
   <div class="section-inner">
     <div class="story-head reveal">
       <div class="eyebrow">Our story</div>
       <h2>Every thread led here</h2>
       <p>A short story of two people, one purpose, and a love written long before we knew it.</p>
+      <div class="bot-mark">
+        <span class="bot-mark-line"></span>
+        <svg class="bot-mark-rose" aria-hidden="true"><use href="#bot-rose"></use></svg>
+        <span class="bot-mark-line"></span>
+      </div>
     </div>
     <div class="timeline" id="timeline">
       <div class="tl-item reveal">
         <div class="tl-year">Chapter One</div>
         <h3>The Baby Pick-Up Duty</h3>
-        <p>It all started back in primary school! According to family legend, Daniel's earliest unofficial job was picking a baby Benita up from school. They grew up in the same church, where his mum was even their children's church teacher. With their parents being very good friends for over two decades, Benita, Daniel, and their siblings spent a lot of time playing together. They basically shared an entire childhood—completely unaware they were in training for a lifetime together.</p>
+        <p>It all started back in primary school! According to family legend, Daniel's earliest unofficial job was picking a baby Benita up from school. They grew up in the same church, where his mum was even their children's church teacher. With their parents being very good friends for over two decades, Benita, Daniel, and their siblings spent a lot of time playing together. They basically shared an entire childhood, completely unaware they were in training for a lifetime together.</p>
       </div>
       <div class="tl-item reveal">
         <div class="tl-year">Chapter Two</div>
@@ -104,12 +195,12 @@
       <div class="tl-item reveal">
         <div class="tl-year">Chapter Three</div>
         <h3>The "Babygirl" Era</h3>
-        <p>Months later, Daniel finally popped the big "will you be my babygirl?" question. (Spoiler: she said yes!) Just three months into the relationship, he pulled off the ultimate romantic surprise by flying down to Nigeria to visit her! Being together in person allowed them to know each other even more deeply. Through endless laughter, inevitable playful arguments, and sweet make-ups, they dug deep and realized they weren't just madly in love—they had literally become absolute best friends.</p>
+        <p>Months later, Daniel finally popped the big "will you be my babygirl?" question. (Spoiler: she said yes!) Just three months into the relationship, he pulled off the ultimate romantic surprise by flying down to Nigeria to visit her! Being together in person allowed them to know each other even more deeply. Through endless laughter, inevitable playful arguments, and sweet make-ups, they dug deep and realized they weren't just madly in love. They had literally become absolute best friends.</p>
       </div>
       <div class="tl-item reveal">
         <div class="tl-year">Chapter Four</div>
         <h3>Becoming the Aniakors</h3>
-        <p>Nine months into their romance, Benita’s family received a call from Daniel's family to formally set a date for their introduction! One beautiful introduction and a spectacular dowry ceremony later, the deal was sealed. Just like that, they are embarking on this amazing journey to becoming one—and honestly, they wouldn't rather have it with any other person in the world.</p>
+        <p>Nine months into their romance, Benita’s family received a call from Daniel's family to formally set a date for their introduction! One beautiful introduction and a spectacular dowry ceremony later, the deal was sealed. Just like that, they are embarking on this amazing journey to becoming one, and honestly, they wouldn't rather have it with any other person in the world.</p>
       </div>
     </div>
   </div>
@@ -120,28 +211,35 @@
   <div class="section-inner">
     <div class="acts-head reveal">
       <div class="eyebrow">Save the dates</div>
-      <h2>Three celebrations, one union</h2>
+      <h2>Two days, one union</h2>
+      <p class="acts-intro">One in March, quiet and legal. One in August, where everything happens at once.</p>
+      <div class="bot-mark">
+        <span class="bot-mark-line"></span>
+        <svg class="bot-mark-rose" aria-hidden="true"><use href="#bot-rose"></use></svg>
+        <span class="bot-mark-line"></span>
+      </div>
     </div>
     <div class="act-grid">
-      <div class="act-card reveal reveal-delay-1">
+      <div class="act-card reveal reveal-delay-1" data-act="court">
         <div class="act-roman">Act I</div>
         <h3>The Court Wedding</h3>
-        <div class="act-date">Friday · December 18, 2026</div>
-        <div class="act-count" data-countdown="2026-12-18T09:00:00">
+        <div class="act-date">Saturday · March 20, 2027</div>
+        <div class="act-count" data-countdown="2027-03-20T09:00:00">
           <div class="unit"><div class="num">--</div><div class="lbl">Days</div></div>
           <div class="unit"><div class="num">--</div><div class="lbl">Hrs</div></div>
           <div class="unit"><div class="num">--</div><div class="lbl">Min</div></div>
         </div>
         <div class="act-divider"></div>
-        <p class="act-desc">An intimate legal ceremony with close family — the quiet first step in making it official.</p>
+        <p class="act-desc">An intimate legal ceremony in Lagos with our witnesses and closest family, followed by a quiet family lunch. The small, bright first step.</p>
         <div class="act-meta">
           <span><strong>Time</strong> — 9:00 AM</span>
-          <span><strong>Attire</strong> — Smart formal</span>
+          <span><strong>Where</strong> — Lagos, venue to be confirmed</span>
+          <span><strong>Attire</strong> — Smart formal in neutrals and sage</span>
         </div>
       </div>
-      <div class="act-card reveal reveal-delay-2">
+      <div class="act-card reveal reveal-delay-2" data-act="august">
         <div class="act-roman">Act II</div>
-        <h3>The Traditional Wedding</h3>
+        <h3>Igba Nkwu, White Wedding &amp; Reception</h3>
         <div class="act-date">Saturday · August 14, 2027</div>
         <div class="act-count" data-countdown="2027-08-14T10:00:00">
           <div class="unit"><div class="num">--</div><div class="lbl">Days</div></div>
@@ -149,27 +247,17 @@
           <div class="unit"><div class="num">--</div><div class="lbl">Min</div></div>
         </div>
         <div class="act-divider"></div>
-        <p class="act-desc">A vibrant celebration of heritage and family, honoring where we both come from.</p>
+        <p class="act-desc">Everything on one day, at one venue in Lagos. Our families first, then our vows, then the dancing. Burgundy leads, and the whole palette comes out to play.</p>
+        <ul class="act-schedule">
+          <li><span class="ord">I</span><span>Igba nkwu: kola nut, the palm wine search, and blessings from her father</span></li>
+          <li><span class="ord">II</span><span>The white wedding: our vows before God and everyone we love</span></li>
+          <li><span class="ord">III</span><span>Reception: late afternoon into night, under the tent</span></li>
+        </ul>
         <div class="act-meta">
-          <span><strong>Time</strong> — 10:00 AM</span>
-          <span><strong>Attire</strong> — Traditional / Aso-ebi</span>
-        </div>
-      </div>
-      <div class="act-card reveal reveal-delay-3">
-        <div class="act-roman">Act III</div>
-        <h3>White Wedding & Reception</h3>
-        <div class="act-date">Monday · August 16, 2027</div>
-        <div class="act-count" data-countdown="2027-08-16T10:00:00">
-          <div class="unit"><div class="num">--</div><div class="lbl">Days</div></div>
-          <div class="unit"><div class="num">--</div><div class="lbl">Hrs</div></div>
-          <div class="unit"><div class="num">--</div><div class="lbl">Min</div></div>
-        </div>
-        <div class="act-divider"></div>
-        <p class="act-desc">Our church vows before God and loved ones, followed by a reception full of joy and dancing.</p>
-        <div class="act-meta">
-          <span><strong>Ceremony</strong> — 10:00 AM</span>
-          <span><strong>Reception</strong> — To follow</span>
-          <span><strong>Attire</strong> — Black tie / Elegant</span>
+          <span><strong>Starts</strong> — 10:00 AM</span>
+          <span><strong>Where</strong> — Lagos, venue to be confirmed</span>
+          <span><strong>Attire</strong> — Aso-ebi for family, garden formal for guests in sage, olive or burgundy</span>
+          <span><strong>Please</strong> — no white or ivory</span>
         </div>
       </div>
     </div>
@@ -178,29 +266,99 @@
 
 <!-- WEDDING PARTY -->
 <section class="party" id="party">
+  <svg class="bot-corner bot-corner-br" aria-hidden="true"><use href="#bot-branch"></use></svg>
   <div class="section-inner">
     <div class="party-head reveal">
       <div class="eyebrow">Standing with us</div>
       <h2>The Wedding Party</h2>
+      <div class="bot-rule">
+        <span class="bot-rule-line"></span>
+        <svg class="bot-rule-sprig flip" aria-hidden="true"><use href="#bot-sprig"></use></svg>
+        <svg class="bot-rule-bloom" aria-hidden="true"><use href="#bot-bloom"></use></svg>
+        <svg class="bot-rule-sprig" aria-hidden="true"><use href="#bot-sprig"></use></svg>
+        <span class="bot-rule-line"></span>
+      </div>
     </div>
     <div class="party-cols">
       <div class="reveal">
-      <div class="party-col-label">Bridesmaids</div>
-      <div class="party-grid">
-          <div class="party-card"><div class="party-avatar"><div class="party-avatar-initial">A</div></div><div class="party-name">Bridesmaid Name</div><div class="party-role">Maid of Honor</div></div>
-          <div class="party-card"><div class="party-avatar"><div class="party-avatar-initial">B</div></div><div class="party-name">Bridesmaid Name</div><div class="party-role">Bridesmaid</div></div>
-          <div class="party-card"><div class="party-avatar"><div class="party-avatar-initial">C</div></div><div class="party-name">Bridesmaid Name</div><div class="party-role">Bridesmaid</div></div>
-          <div class="party-card"><div class="party-avatar"><div class="party-avatar-initial">D</div></div><div class="party-name">Bridesmaid Name</div><div class="party-role">Bridesmaid</div></div>
-        </div>
+        <div class="party-col-label">Bridesmaids</div>
+        <ul class="party-list">
+          <li class="party-person lead">
+            <span class="person-mark">A</span>
+            <span class="person-name">Amara Okoye</span>
+            <span class="person-role">Chief Bridesmaid</span>
+          </li>
+          <li class="party-person">
+            <span class="person-mark">C</span>
+            <span class="person-name">Chizzy Offor</span>
+          </li>
+          <li class="party-person">
+            <span class="person-mark">S</span>
+            <span class="person-name">Somto Offor</span>
+          </li>
+          <li class="party-person">
+            <span class="person-mark">D</span>
+            <span class="person-name">Dera Offor</span>
+          </li>
+          <li class="party-person">
+            <span class="person-mark">A</span>
+            <span class="person-name">Alexandra Ojukwu</span>
+          </li>
+          <li class="party-person">
+            <span class="person-mark">D</span>
+            <span class="person-name">Damilola Olukunle</span>
+          </li>
+          <li class="party-person">
+            <span class="person-mark">D</span>
+            <span class="person-name">Divine Peters</span>
+          </li>
+          <li class="party-person">
+            <span class="person-mark">G</span>
+            <span class="person-name">Goodnews Igho</span>
+          </li>
+        </ul>
       </div>
       <div class="reveal reveal-delay-1">
         <div class="party-col-label">Groomsmen</div>
-        <div class="party-grid">
-          <div class="party-card"><div class="party-avatar"><div class="party-avatar-initial">E</div></div><div class="party-name">Groomsman Name</div><div class="party-role">Best Man</div></div>
-          <div class="party-card"><div class="party-avatar"><div class="party-avatar-initial">F</div></div><div class="party-name">Groomsman Name</div><div class="party-role">Groomsman</div></div>
-          <div class="party-card"><div class="party-avatar"><div class="party-avatar-initial">G</div></div><div class="party-name">Groomsman Name</div><div class="party-role">Groomsman</div></div>
-          <div class="party-card"><div class="party-avatar"><div class="party-avatar-initial">H</div></div><div class="party-name">Groomsman Name</div><div class="party-role">Groomsman</div></div>
-        </div>
+        <ul class="party-list">
+          <li class="party-person lead">
+            <span class="person-mark">S</span>
+            <span class="person-name">Steve</span>
+            <span class="person-role">Best Man</span>
+          </li>
+          <li class="party-person">
+            <span class="person-mark">K</span>
+            <span class="person-name">Kelly</span>
+          </li>
+          <li class="party-person">
+            <span class="person-mark">D</span>
+            <span class="person-name">David</span>
+          </li>
+          <li class="party-person">
+            <span class="person-mark">O</span>
+            <span class="person-name">Osas</span>
+          </li>
+          <li class="party-person">
+            <span class="person-mark">A</span>
+            <span class="person-name">Adeoye</span>
+          </li>
+          <li class="party-person">
+            <span class="person-mark">K</span>
+            <span class="person-name">Kunle</span>
+          </li>
+          <li class="party-person">
+            <span class="person-mark">S</span>
+            <span class="person-name">Shawn</span>
+          </li>
+          <li class="party-person">
+            <span class="person-mark">F</span>
+            <span class="person-name">Folar</span>
+          </li>
+          <li class="party-person">
+            <span class="person-mark">D</span>
+            <span class="person-name">Dan J</span>
+          </li>
+        </ul>
       </div>
     </div>
   </div>
@@ -212,6 +370,11 @@
     <div class="gallery-head reveal">
       <div class="eyebrow">Moments</div>
       <h2>Our Gallery</h2>
+      <div class="bot-mark">
+        <span class="bot-mark-line"></span>
+        <svg class="bot-mark-rose" aria-hidden="true"><use href="#bot-rose"></use></svg>
+        <span class="bot-mark-line"></span>
+      </div>
     </div>
     <div class="gallery-grid reveal">
       <div class="g-item tall" onclick="openLightbox('assets/photos/photo-01.jpeg', 'Benita and Daniel at church')"><img src="assets/photos/photo-01.jpeg" alt="Benita and Daniel at church" loading="lazy"><span>01</span></div>
@@ -237,11 +400,19 @@
 
 <!-- REGISTRY -->
 <section class="registry" id="registry">
+  <svg class="bot-corner bot-corner-tr" aria-hidden="true"><use href="#bot-branch"></use></svg>
   <div class="section-inner">
     <div class="registry-head reveal">
       <div class="eyebrow">With gratitude</div>
       <h2>Our Registry</h2>
       <p>Your presence at our celebrations is the greatest gift of all. For those who wish to bless our new home, we've shared a few options below.</p>
+      <div class="bot-rule">
+        <span class="bot-rule-line"></span>
+        <svg class="bot-rule-sprig flip" aria-hidden="true"><use href="#bot-sprig"></use></svg>
+        <svg class="bot-rule-bloom" aria-hidden="true"><use href="#bot-bloom"></use></svg>
+        <svg class="bot-rule-sprig" aria-hidden="true"><use href="#bot-sprig"></use></svg>
+        <span class="bot-rule-line"></span>
+      </div>
     </div>
     <div class="registry-cards reveal reveal-delay-1">
       <div class="reg-card">
@@ -265,10 +436,16 @@
 
 <!-- RSVP -->
 <section class="rsvp" id="rsvp">
+  <svg class="bot-corner bot-corner-tr" aria-hidden="true"><use href="#bot-branch"></use></svg>
   <div class="rsvp-wrap">
     <div class="eyebrow reveal">Kindly respond</div>
     <h2 class="reveal">RSVP</h2>
-    <p class="reveal">We can't wait to celebrate with you. Please let us know which celebrations you'll be joining once dates are announced.</p>
+    <p class="reveal">We can't wait to celebrate with you. Let us know which of the two days you'll be joining us for.</p>
+    <div class="bot-mark">
+      <span class="bot-mark-line"></span>
+      <svg class="bot-mark-rose" aria-hidden="true"><use href="#bot-rose"></use></svg>
+      <span class="bot-mark-line"></span>
+    </div>
 
     <form class="rsvp-form reveal" id="rsvpForm" onsubmit="submitRSVP(event)">
       <div class="form-row">
@@ -285,9 +462,8 @@
       <div class="field">
         <label>Which celebration(s) will you attend?</label>
         <div class="events-select">
-          <div class="event-chip" data-chip>Court Wedding — Dec 18</div>
-          <div class="event-chip" data-chip>Traditional — Aug 14</div>
-          <div class="event-chip" data-chip>White Wedding & Reception — Aug 16</div>
+          <div class="event-chip" data-chip>Court Wedding — 20 March</div>
+          <div class="event-chip" data-chip>Igba Nkwu, White Wedding &amp; Reception — 14 August</div>
         </div>
       </div>
 
@@ -311,7 +487,7 @@
 
     <div class="rsvp-confirm" id="rsvpConfirm">
       <div class="mark">With joy, received.</div>
-      <p style="color: rgba(26,21,18,0.6); line-height: 1.7;">Thank you for responding — we can't wait to celebrate with you.</p>
+      <p style="color: rgba(36,27,25,0.6); line-height: 1.7;">Thank you for responding. We can't wait to celebrate with you.</p>
     </div>
   </div>
 </section>
@@ -322,11 +498,16 @@
     <div class="faq-head reveal">
       <div class="eyebrow">Good to know</div>
       <h2>Questions & Answers</h2>
+      <div class="bot-mark">
+        <span class="bot-mark-line"></span>
+        <svg class="bot-mark-rose" aria-hidden="true"><use href="#bot-rose"></use></svg>
+        <span class="bot-mark-line"></span>
+      </div>
     </div>
     <div class="reveal">
       <div class="faq-item">
         <div class="faq-q" onclick="toggleFaq(this)"><h3>What should I wear?</h3><span class="faq-icon">+</span></div>
-        <div class="faq-a"><p>Each celebration has its own dress code — smart formal for the court wedding, traditional/aso-ebi for the traditional wedding, and black tie elegant for the white wedding and reception. Details are on each event card above.</p></div>
+        <div class="faq-a"><p>The court wedding in March is smart formal in neutrals and sage. August is aso-ebi for family and garden formal for everyone else, in sage, olive or burgundy. Please leave white and ivory to the bride. Full details are on each day's card above.</p></div>
       </div>
       <div class="faq-item">
         <div class="faq-q" onclick="toggleFaq(this)"><h3>Are children welcome?</h3><span class="faq-icon">+</span></div>
@@ -342,7 +523,7 @@
       </div>
       <div class="faq-item">
         <div class="faq-q" onclick="toggleFaq(this)"><h3>Do you have a gift registry?</h3><span class="faq-icon">+</span></div>
-        <div class="faq-a"><p>Yes — you'll find it in the Registry section above. Your presence, however, is truly the greatest gift.</p></div>
+        <div class="faq-a"><p>Yes, you'll find it in the Registry section above. Your presence, however, is truly the greatest gift.</p></div>
       </div>
     </div>
   </div>
@@ -350,11 +531,19 @@
 
 <!-- GUESTBOOK -->
 <section class="guestbook">
+  <svg class="bot-corner bot-corner-bl" aria-hidden="true"><use href="#bot-branch"></use></svg>
   <div class="section-inner">
     <div class="reveal">
       <div class="eyebrow">Leave a blessing</div>
       <h2>Guestbook</h2>
-      <p>Leave us a note, a prayer, or a piece of marriage advice — we'll treasure every word.</p>
+      <p>Leave us a note, a prayer, or a piece of marriage advice, we'll treasure every word.</p>
+      <div class="bot-rule">
+        <span class="bot-rule-line"></span>
+        <svg class="bot-rule-sprig flip" aria-hidden="true"><use href="#bot-sprig"></use></svg>
+        <svg class="bot-rule-bloom" aria-hidden="true"><use href="#bot-bloom"></use></svg>
+        <svg class="bot-rule-sprig" aria-hidden="true"><use href="#bot-sprig"></use></svg>
+        <span class="bot-rule-line"></span>
+      </div>
     </div>
     <form class="gb-form reveal" onsubmit="submitGuestbook(event)">
       <input type="text" id="gbName" placeholder="Your name" required>
@@ -371,7 +560,14 @@
 
 <footer>
 <div class="footer-mark">Benita & Daniel</div>
-  <div class="footer-tag">DECEMBER 18, 2026 &nbsp;·&nbsp; AUGUST 14–16, 2027</div>
+  <div class="footer-tag">MARCH 20, 2027 &nbsp;·&nbsp; AUGUST 14, 2027 &nbsp;·&nbsp; LAGOS</div>
+  <div class="bot-rule footer-bot">
+    <span class="bot-rule-line"></span>
+    <svg class="bot-rule-sprig flip" aria-hidden="true"><use href="#bot-sprig"></use></svg>
+    <svg class="bot-rule-bloom" aria-hidden="true"><use href="#bot-bloom"></use></svg>
+    <svg class="bot-rule-sprig" aria-hidden="true"><use href="#bot-sprig"></use></svg>
+    <span class="bot-rule-line"></span>
+  </div>
   <div class="footer-hash">#BecomingTheAniakors</div>
   <div class="footer-line"></div>
   <div class="footer-credit">With love, always. See you at the celebration.</div>

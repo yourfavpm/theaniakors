@@ -1,14 +1,26 @@
 :root {
-    --ivory: #F7F1E8;
-    --ivory-warm: #F1E8DA;
-    --plum: #3D1F2E;
-    --plum-deep: #2A1420;
-    --rose: #C98B94;
-    --rose-soft: #E3C4C9;
-    --gold: #B8935F;
-    --gold-soft: #D8C09A;
-    --ink: #1A1512;
-    --line: rgba(26,21,18,0.12);
+    /* ===== Ivory to Burgundy — wedding moodboard palette ===== */
+    --ivory: #F5F0E6;
+    --bone: #E8DFCE;
+    --sage: #A8B096;
+    --olive: #5F6B4A;
+    --olive-deep: #3D4631;
+    --rosewood: #A4525E;
+    --burgundy: #73202F;
+    --wine: #4A1220;
+    --brass: #B08D57;
+    --brass-soft: #D4B483;
+    --ink: #241B19;
+    --line: rgba(36,27,25,0.12);
+
+    /* Aliases kept so existing rules map onto the new palette */
+    --ivory-warm: var(--bone);
+    --plum: var(--burgundy);
+    --plum-deep: var(--wine);
+    --rose: var(--rosewood);
+    --rose-soft: #E2BFC3;
+    --gold: var(--brass);
+    --gold-soft: var(--brass-soft);
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -70,127 +82,259 @@
     opacity: 0.5;
   }
 
-  /* ===== Loader ===== */
+  /* ===== Envelope opener ===== */
   #loader {
     position: fixed; inset: 0;
-    background: var(--plum);
     z-index: 10000;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-direction: column;
-    gap: 1.2rem;
-    transition: opacity 1s ease, visibility 1s ease;
+    gap: 2.2rem;
+    padding: 1.5rem;
     overflow: hidden;
-  }
-  #loader::before,
-  #loader::after {
-    content: '';
-    position: absolute;
-    border-radius: 50%;
-    pointer-events: none;
-    border: 1px solid rgba(247,241,232,0.09);
+    background:
+      radial-gradient(ellipse at 50% 18%, rgba(164,82,94,0.22), transparent 58%),
+      radial-gradient(ellipse at 15% 95%, rgba(61,70,49,0.40), transparent 62%),
+      linear-gradient(170deg, var(--burgundy) 0%, var(--wine) 100%);
+    transition: opacity 1.1s ease, visibility 1.1s ease;
   }
   #loader::before {
-    width: 320px;
-    height: 320px;
-    top: 50%;
-    left: 50%;
+    content: '';
+    position: absolute;
+    width: min(620px, 120vw);
+    height: min(620px, 120vw);
+    top: 50%; left: 50%;
     transform: translate(-50%, -50%);
-    box-shadow: 0 0 0 1px rgba(247,241,232,0.03), inset 0 0 80px rgba(201,139,148,0.05);
-  }
-  #loader::after {
-    width: 520px;
-    height: 520px;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    opacity: 0.55;
-  }
-  .loader-card {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1rem;
-    padding: 2rem 2.4rem 2.2rem;
-    border-radius: 28px;
-    border: 1px solid rgba(247,241,232,0.14);
-    background:
-      radial-gradient(circle at top, rgba(201,139,148,0.18), transparent 42%),
-      rgba(42,20,32,0.72);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    box-shadow: 0 24px 80px rgba(0,0,0,0.28);
+    border: 1px solid rgba(245,240,230,0.07);
+    border-radius: 50%;
+    pointer-events: none;
   }
   #loader.hide { opacity: 0; visibility: hidden; }
-  .loader-mono {
-    font-family: 'Fraunces', serif;
-    font-style: italic;
-    font-size: 1.6rem;
-    color: var(--ivory);
+  body.gate-locked { overflow: hidden; }
+
+  .env-stage {
+    position: relative;
+    width: min(500px, 86vw);
+    perspective: 1500px;
+    z-index: 1;
+  }
+
+  .envelope {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    transform-style: preserve-3d;
+    transition: transform 1.1s cubic-bezier(0.16,1,0.3,1), opacity 0.9s ease;
+  }
+  .envelope.opened { transform: translateY(14px) scale(1.015); }
+  .envelope.lifting { transform: translateY(-40px) scale(1.12); opacity: 0; }
+
+  /* Back of the envelope */
+  .env-back {
+    position: absolute;
+    inset: 0;
+    border-radius: 6px;
+    background: linear-gradient(160deg, var(--bone) 0%, #DED3BE 100%);
+    box-shadow: 0 40px 90px rgba(0,0,0,0.45), 0 2px 0 rgba(255,255,255,0.35) inset;
+    transform: translateZ(0);
+    z-index: 1;
+  }
+
+  /* The letter that rises out */
+  .env-letter {
+    position: absolute;
+    left: 6%;
+    right: 6%;
+    bottom: 7%;
+    padding: 1.6rem 1.4rem;
+    border-radius: 4px;
+    background: linear-gradient(175deg, var(--ivory) 0%, #FBF7EF 100%);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.22);
     text-align: center;
-    letter-spacing: -0.01em;
+    z-index: 2;
+    transform: translateY(0) translateZ(0);
   }
-  .loader-line {
-    width: 1px;
-    height: 34px;
-    background: var(--gold-soft);
-    opacity: 0.7;
+  .envelope.opened .env-letter {
+    animation: letterRise 1.3s cubic-bezier(0.16,1,0.3,1) forwards;
+    z-index: 6;
   }
-  .loader-start {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.8rem;
-    border: 1px solid rgba(247,241,232,0.18);
-    border-radius: 999px;
-    padding: 0.9rem 1.25rem 0.9rem 1rem;
-    background: rgba(247,241,232,0.08);
-    color: var(--ivory);
+  @keyframes letterRise {
+    0%   { transform: translateY(0) translateZ(0); }
+    30%  { transform: translateY(-20%) translateZ(0); }
+    31%  { transform: translateY(-21%) translateZ(18px); }
+    100% { transform: translateY(-66%) translateZ(18px); }
+  }
+
+  .letter-rule {
+    width: 46px;
+    height: 1px;
+    margin: 0 auto;
+    background: var(--brass);
+    opacity: 0.6;
+  }
+  .letter-eyebrow {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: var(--olive);
+    margin: 0.9rem 0 0.5rem;
+  }
+  .letter-names {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.5rem, 5.5vw, 2.1rem);
+    line-height: 1.15;
+    color: var(--wine);
+  }
+  .letter-names em {
+    font-style: italic;
+    color: var(--rosewood);
+    font-size: 0.78em;
+    padding: 0 0.12em;
+  }
+  .letter-dates {
+    font-size: 0.64rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(36,27,25,0.62);
+    margin: 0.65rem 0 0.9rem;
+  }
+
+  /* Front pocket, with the creases drawn on it */
+  .env-front {
+    position: absolute;
+    inset: 0;
+    border-radius: 6px;
+    background: linear-gradient(185deg, #EFE6D4 0%, var(--bone) 48%, #E1D6C0 100%);
+    box-shadow: 0 -6px 20px rgba(0,0,0,0.10);
+    transform: translateZ(6px);
+    z-index: 3;
+    overflow: hidden;
+  }
+  .env-creases {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .env-creases path {
+    fill: none;
+    stroke: var(--brass);
+    stroke-width: 1;
+    opacity: 0.38;
+    vector-effect: non-scaling-stroke;
+  }
+
+  /* Top flap */
+  .env-flap {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 56%;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    background: linear-gradient(176deg, #F3EBDB 0%, #DFD3BA 62%, #D6C9AE 100%);
+    filter: drop-shadow(0 4px 10px rgba(74,18,32,0.16));
+    transform-origin: top center;
+    transform: rotateX(0deg) translateZ(12px);
+    transform-style: preserve-3d;
+    z-index: 5;
+    transition: transform 1s cubic-bezier(0.6,0.02,0.2,1);
+  }
+  .envelope.opened .env-flap {
+    transform: rotateX(-166deg) translateZ(12px);
+  }
+
+  /* Wax seal */
+  .env-seal {
+    position: absolute;
+    top: 56%; left: 50%;
+    transform: translate(-50%, -50%) translateZ(30px);
+    width: clamp(66px, 17vw, 88px);
+    height: clamp(66px, 17vw, 88px);
+    border: none;
+    padding: 0;
     cursor: pointer;
-    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
-    transition: transform 0.35s cubic-bezier(0.16,1,0.3,1), background 0.35s ease, border-color 0.35s ease;
-    animation: loaderPulse 2.4s ease-in-out infinite;
-  }
-  .loader-start:hover {
-    transform: translateY(-2px) scale(1.01);
-    border-color: rgba(247,241,232,0.36);
-    background: rgba(247,241,232,0.12);
-  }
-  .loader-start-icon {
-    width: 2.35rem;
-    height: 2.35rem;
-    border-radius: 50%;
-    display: inline-flex;
+    z-index: 7;
+    border-radius: 47% 53% 51% 49% / 53% 47% 53% 47%;
+    background:
+      radial-gradient(circle at 36% 28%, rgba(255,255,255,0.16), transparent 46%),
+      radial-gradient(circle at 76% 82%, rgba(0,0,0,0.22), transparent 52%),
+      linear-gradient(150deg, #8E2C3C 0%, var(--burgundy) 52%, #5C1826 100%);
+    box-shadow:
+      0 8px 18px rgba(74,18,32,0.40),
+      0 1px 2px rgba(74,18,32,0.50),
+      inset 0 1px 1px rgba(255,255,255,0.14),
+      inset 0 -2px 4px rgba(0,0,0,0.26);
+    display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, var(--rose), var(--gold));
-    color: var(--ivory);
-    font-size: 0.86rem;
-    padding-left: 0.1rem;
-    box-shadow: 0 0 0 6px rgba(201,139,148,0.12);
+    animation: sealBreathe 3.4s ease-in-out infinite;
+    transition: box-shadow 0.4s ease;
   }
-  .loader-start-text {
-    font-size: 0.76rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+  /* Pressed ring, the way a wax stamp leaves an impression */
+  .env-seal::before {
+    content: '';
+    position: absolute;
+    inset: 13%;
+    border-radius: 50%;
+    border: 1px solid rgba(212,180,131,0.42);
+    box-shadow: inset 0 0 8px rgba(0,0,0,0.22);
+    pointer-events: none;
   }
-  .loader-hint {
-    color: rgba(247,241,232,0.58);
-    font-size: 0.72rem;
-    letter-spacing: 0.14em;
+  .env-seal:hover {
+    box-shadow: 0 14px 26px rgba(74,18,32,0.52), 0 1px 2px rgba(74,18,32,0.50), inset 0 1px 1px rgba(255,255,255,0.18), inset 0 -2px 4px rgba(0,0,0,0.26);
+  }
+  .env-seal:focus-visible {
+    outline: 2px solid var(--brass-soft);
+    outline-offset: 6px;
+  }
+  .seal-mono {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(0.95rem, 3vw, 1.2rem);
+    letter-spacing: 0.02em;
+    color: var(--brass-soft);
+    text-shadow: 0 1px 2px rgba(0,0,0,0.35);
+    pointer-events: none;
+  }
+  .envelope.opened .env-seal {
+    animation: sealBreak 0.75s cubic-bezier(0.5,0,0.75,0) forwards;
+    pointer-events: none;
+  }
+  @keyframes sealBreathe {
+    0%, 100% { transform: translate(-50%, -50%) translateZ(30px) scale(1); }
+    50% { transform: translate(-50%, -50%) translateZ(30px) scale(1.04); }
+  }
+  @keyframes sealBreak {
+    0%   { transform: translate(-50%, -50%) translateZ(30px) scale(1) rotate(0deg); opacity: 1; }
+    30%  { transform: translate(-50%, -53%) translateZ(34px) scale(1.12) rotate(-6deg); opacity: 1; }
+    60%  { transform: translate(-50%, -10%) translateZ(34px) scale(0.94) rotate(-15deg); opacity: 0.75; }
+    100% { transform: translate(-50%, 48%) translateZ(34px) scale(0.68) rotate(-26deg); opacity: 0; }
+  }
+
+  .env-hint {
+    position: relative;
+    z-index: 1;
+    color: rgba(245,240,230,0.70);
+    font-size: 0.68rem;
+    letter-spacing: 0.3em;
     text-transform: uppercase;
     text-align: center;
+    transition: opacity 0.5s ease;
   }
-  .loader-start.loading {
-    pointer-events: none;
-    animation: none;
-    opacity: 0.8;
+  .env-hint small {
+    display: block;
+    margin-top: 0.7rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    color: rgba(245,240,230,0.42);
   }
-  @keyframes loaderPulse {
-    0%, 100% { transform: translateY(0); box-shadow: 0 12px 30px rgba(0,0,0,0.15); }
-    50% { transform: translateY(-2px); box-shadow: 0 18px 42px rgba(0,0,0,0.22); }
+  .env-hint.gone { opacity: 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .env-seal { animation: none; }
+    .envelope, .env-letter, .env-flap { transition-duration: 0.3s; }
+    .envelope.opened .env-seal { animation-duration: 0.3s; }
   }
 
   /* ===== Nav ===== */
@@ -233,8 +377,8 @@
     width: 48px;
     height: 48px;
     border-radius: 999px;
-    border: 1px solid rgba(247,241,232,0.18);
-    background: rgba(247,241,232,0.08);
+    border: 1px solid rgba(245,240,230,0.18);
+    background: rgba(245,240,230,0.08);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     align-items: center;
@@ -296,9 +440,9 @@
     flex-direction: column;
     justify-content: space-between;
     background:
-      radial-gradient(circle at top right, rgba(201,139,148,0.25), transparent 36%),
-      linear-gradient(180deg, rgba(61,31,46,0.96) 0%, rgba(42,20,32,0.98) 100%);
-    border-left: 1px solid rgba(247,241,232,0.12);
+      radial-gradient(circle at top right, rgba(164,82,94,0.25), transparent 36%),
+      linear-gradient(180deg, rgba(115,32,47,0.96) 0%, rgba(74,18,32,0.98) 100%);
+    border-left: 1px solid rgba(245,240,230,0.12);
     box-shadow: -28px 0 80px rgba(0,0,0,0.35);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
@@ -309,7 +453,7 @@
     content: '';
     position: absolute;
     inset: 1rem;
-    border: 1px solid rgba(247,241,232,0.08);
+    border: 1px solid rgba(245,240,230,0.08);
     border-radius: 24px;
     pointer-events: none;
   }
@@ -331,8 +475,8 @@
     width: 42px;
     height: 42px;
     border-radius: 999px;
-    border: 1px solid rgba(247,241,232,0.14);
-    background: rgba(247,241,232,0.06);
+    border: 1px solid rgba(245,240,230,0.14);
+    background: rgba(245,240,230,0.06);
     color: var(--ivory);
     font-size: 1.6rem;
     line-height: 1;
@@ -341,7 +485,7 @@
   .mobile-menu-note {
     position: relative;
     z-index: 1;
-    color: rgba(247,241,232,0.68);
+    color: rgba(245,240,230,0.68);
     font-size: 0.72rem;
     letter-spacing: 0.22em;
     text-transform: uppercase;
@@ -399,7 +543,7 @@
     display: flex;
     flex-direction: column;
     gap: 0.45rem;
-    color: rgba(247,241,232,0.52);
+    color: rgba(245,240,230,0.52);
     font-size: 0.72rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -432,7 +576,7 @@
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(180deg, rgba(42,20,32,0.18) 0%, rgba(42,20,32,0.72) 100%),
+      linear-gradient(180deg, rgba(74,18,32,0.18) 0%, rgba(74,18,32,0.72) 100%),
       url('assets/photos/photo-03.jpeg') center 24% / cover no-repeat;
     transform: scale(1.04);
     filter: saturate(0.92) brightness(0.78);
@@ -443,8 +587,8 @@
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(ellipse at 50% 0%, rgba(201,139,148,0.14), transparent 58%),
-      linear-gradient(180deg, rgba(42,20,32,0.24) 0%, rgba(42,20,32,0.88) 100%);
+      radial-gradient(ellipse at 50% 0%, rgba(164,82,94,0.14), transparent 58%),
+      linear-gradient(180deg, rgba(74,18,32,0.24) 0%, rgba(74,18,32,0.88) 100%);
     z-index: 0;
   }
   .hero-thread {
@@ -565,7 +709,7 @@
   }
   .story-head { text-align: center; margin-bottom: 5rem; }
   .story-head h2 { font-size: clamp(2.2rem, 5vw, 3.4rem); }
-  .story-head p { max-width: 560px; margin: 1.2rem auto 0; color: rgba(26,21,18,0.65); font-size: 1.05rem; line-height: 1.7; }
+  .story-head p { max-width: 560px; margin: 1.2rem auto 0; color: rgba(36,27,25,0.65); font-size: 1.05rem; line-height: 1.7; }
 
   .timeline {
     position: relative;
@@ -613,7 +757,7 @@
   .tl-item:nth-child(even)::before { left: -5px; }
   .tl-year { font-family: 'Fraunces', serif; font-style: italic; color: var(--rose); font-size: 1rem; margin-bottom: 0.3rem; }
   .tl-item h3 { font-size: 1.3rem; margin-bottom: 0.4rem; }
-  .tl-item p { color: rgba(26,21,18,0.6); font-size: 0.92rem; line-height: 1.6; }
+  .tl-item p { color: rgba(36,27,25,0.6); font-size: 0.92rem; line-height: 1.6; }
 
   @media (max-width: 700px) {
     .timeline::before, .timeline::after { left: 8px; }
@@ -633,7 +777,7 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 1px;
-    background: rgba(247,241,232,0.1);
+    background: rgba(245,240,230,0.1);
     border-radius: 4px;
     overflow: hidden;
   }
@@ -666,12 +810,12 @@
     font-size: 0.6rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: rgba(247,241,232,0.45);
+    color: rgba(245,240,230,0.45);
     margin-top: 0.3rem;
   }
-  .act-desc { color: rgba(247,241,232,0.62); font-size: 0.88rem; line-height: 1.65; }
-  .act-divider { width: 100%; height: 1px; background: rgba(247,241,232,0.12); margin: 1.4rem 0; }
-  .act-meta { font-size: 0.78rem; color: rgba(247,241,232,0.5); display: flex; flex-direction: column; gap: 0.3rem; }
+  .act-desc { color: rgba(245,240,230,0.62); font-size: 0.88rem; line-height: 1.65; }
+  .act-divider { width: 100%; height: 1px; background: rgba(245,240,230,0.12); margin: 1.4rem 0; }
+  .act-meta { font-size: 0.78rem; color: rgba(245,240,230,0.5); display: flex; flex-direction: column; gap: 0.3rem; }
   .act-meta strong { color: var(--rose-soft); font-weight: 400; }
 
   /* ===== Wedding Party ===== */
@@ -735,7 +879,7 @@
     font-family: 'Fraunces', serif;
     font-style: italic;
     font-size: 2rem;
-    color: rgba(61,31,46,0.4);
+    color: rgba(115,32,47,0.4);
   }
   .party-name { font-size: 0.95rem; font-weight: 500; }
   .party-role { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); margin-top: 0.2rem; }
@@ -782,17 +926,17 @@
   .g-item span {
     font-family: 'Fraunces', serif;
     font-style: italic;
-    color: rgba(247,241,232,0.76);
+    color: rgba(245,240,230,0.76);
     font-size: 0.8rem;
     z-index: 2;
   }
   .g-item::before {
     content: '';
     position: absolute; inset: 0;
-    background: rgba(26,21,18,0);
+    background: rgba(36,27,25,0);
     transition: background 0.4s ease;
   }
-  .g-item:hover::before { background: rgba(26,21,18,0.18); }
+  .g-item:hover::before { background: rgba(36,27,25,0.18); }
   .g-item:hover img { transform: scale(1.03); filter: saturate(1.05) brightness(0.92); }
   .g-item:hover { transform: scale(1.015); }
   .g-item { transition: transform 0.4s cubic-bezier(0.16,1,0.3,1); }
@@ -812,7 +956,7 @@
     text-align: center;
     margin-top: 2.4rem;
     font-size: 0.85rem;
-    color: rgba(26,21,18,0.5);
+    color: rgba(36,27,25,0.5);
     font-style: italic;
     font-family: 'Fraunces', serif;
   }
@@ -820,7 +964,7 @@
   /* Lightbox */
   .lightbox {
     position: fixed; inset: 0;
-    background: rgba(26,21,18,0.92);
+    background: rgba(36,27,25,0.92);
     z-index: 2000;
     display: flex;
     align-items: center;
@@ -846,7 +990,7 @@
     box-shadow: 0 24px 80px rgba(0,0,0,0.35);
   }
   .lightbox-caption {
-    color: rgba(247,241,232,0.8);
+    color: rgba(245,240,230,0.8);
     font-size: 0.72rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -866,7 +1010,7 @@
   .registry { background: var(--plum-deep); text-align: center; }
   .registry-head .eyebrow { color: var(--rose-soft); }
   .registry-head h2 { color: var(--ivory); font-size: clamp(2.2rem, 5vw, 3.2rem); margin: 0.6rem 0 1rem; }
-  .registry-head p { color: rgba(247,241,232,0.55); max-width: 500px; margin: 0 auto 3.5rem; line-height: 1.7; font-size: 0.98rem; }
+  .registry-head p { color: rgba(245,240,230,0.55); max-width: 500px; margin: 0 auto 3.5rem; line-height: 1.7; font-size: 0.98rem; }
   .registry-cards {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -876,14 +1020,14 @@
   }
   @media (max-width: 800px) { .registry-cards { grid-template-columns: 1fr; } }
   .reg-card {
-    border: 1px solid rgba(247,241,232,0.15);
+    border: 1px solid rgba(245,240,230,0.15);
     padding: 2.4rem 1.6rem;
     border-radius: 4px;
     transition: border-color 0.4s ease, transform 0.4s ease;
   }
   .reg-card:hover { border-color: var(--gold); transform: translateY(-4px); }
   .reg-card h3 { color: var(--ivory); font-size: 1.15rem; margin-bottom: 0.6rem; }
-  .reg-card p { color: rgba(247,241,232,0.5); font-size: 0.82rem; margin-bottom: 1.6rem; line-height: 1.5; }
+  .reg-card p { color: rgba(245,240,230,0.5); font-size: 0.82rem; margin-bottom: 1.6rem; line-height: 1.5; }
   .reg-btn {
     display: inline-block;
     font-size: 0.72rem;
@@ -903,7 +1047,7 @@
     text-align: center;
   }
   .rsvp-wrap h2 { font-size: clamp(2.2rem, 5vw, 3.2rem); margin: 0.6rem 0 1rem; }
-  .rsvp-wrap > p { color: rgba(26,21,18,0.6); margin-bottom: 3rem; line-height: 1.7; }
+  .rsvp-wrap > p { color: rgba(36,27,25,0.6); margin-bottom: 3rem; line-height: 1.7; }
   .rsvp-form {
     text-align: left;
     display: flex;
@@ -1004,12 +1148,12 @@
     transition: max-height 0.5s cubic-bezier(0.16,1,0.3,1);
   }
   .faq-item.open .faq-a { max-height: 200px; }
-  .faq-a p { padding-bottom: 1.6rem; color: rgba(26,21,18,0.6); line-height: 1.7; font-size: 0.93rem; }
+  .faq-a p { padding-bottom: 1.6rem; color: rgba(36,27,25,0.6); line-height: 1.7; font-size: 0.93rem; }
 
   /* ===== Guestbook ===== */
   .guestbook { background: var(--ivory); text-align: center; }
   .guestbook h2 { font-size: clamp(2.2rem, 5vw, 3.2rem); margin-bottom: 1rem; }
-  .guestbook > p { color: rgba(26,21,18,0.6); max-width: 480px; margin: 0 auto 3rem; line-height: 1.7; }
+  .guestbook > p { color: rgba(36,27,25,0.6); max-width: 480px; margin: 0 auto 3rem; line-height: 1.7; }
   .gb-form {
     max-width: 560px;
     margin: 0 auto 3rem;
@@ -1058,7 +1202,7 @@
     break-inside: avoid;
     text-align: left;
   }
-  .gb-note p { font-size: 0.88rem; line-height: 1.6; color: rgba(26,21,18,0.75); font-style: italic; font-family: 'Fraunces', serif; }
+  .gb-note p { font-size: 0.88rem; line-height: 1.6; color: rgba(36,27,25,0.75); font-style: italic; font-family: 'Fraunces', serif; }
   .gb-note .gb-from { margin-top: 0.8rem; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); font-family: 'Outfit', sans-serif; font-style: normal; }
 
   /* ===== Footer ===== */
@@ -1076,8 +1220,8 @@
     color: var(--gold-soft);
     margin-bottom: 3rem;
   }
-  .footer-line { width: 60px; height: 1px; background: rgba(247,241,232,0.2); margin: 0 auto 2rem; }
-  .footer-credit { font-size: 0.72rem; color: rgba(247,241,232,0.3); letter-spacing: 0.05em; }
+  .footer-line { width: 60px; height: 1px; background: rgba(245,240,230,0.2); margin: 0 auto 2rem; }
+  .footer-credit { font-size: 0.72rem; color: rgba(245,240,230,0.3); letter-spacing: 0.05em; }
 
   /* music toggle */
   .music-toggle {
@@ -1088,7 +1232,7 @@
     width: 48px; height: 48px;
     border-radius: 50%;
     background: var(--plum);
-    border: 1px solid rgba(247,241,232,0.2);
+    border: 1px solid rgba(245,240,230,0.2);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1122,3 +1266,419 @@
     0% { opacity: 0.9; transform: translateY(0) scale(1); }
     100% { opacity: 0; transform: translateY(-70px) scale(1.4); }
   }
+
+  /* ===== Moodboard accents: sage and olive carry the gradient ===== */
+
+  /* Story: ivory ground with a sage wash so the page breathes before the dark acts */
+  .story {
+    background:
+      radial-gradient(ellipse at 10% 0%, rgba(168,176,150,0.20), transparent 55%),
+      radial-gradient(ellipse at 90% 100%, rgba(164,82,94,0.08), transparent 55%),
+      var(--ivory);
+  }
+  .timeline::before { background: rgba(95,107,74,0.18); }
+  .timeline::after { background: linear-gradient(180deg, var(--olive), var(--rosewood)); }
+  .tl-item::before { border-color: var(--olive); }
+  .tl-year { color: var(--olive); }
+
+  /* Party: sage portraits, olive labels */
+  .party {
+    background:
+      radial-gradient(ellipse at 85% 10%, rgba(168,176,150,0.22), transparent 58%),
+      var(--ivory);
+  }
+  .party-avatar { background: linear-gradient(135deg, var(--sage), var(--bone)); }
+  .party-avatar-initial { color: var(--olive-deep); }
+  .party-col-label { color: var(--olive); }
+
+  /* Guestbook: the softest sage in the whole page */
+  .guestbook {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(168,176,150,0.24), transparent 62%),
+      var(--ivory);
+  }
+  .gb-note { border-color: rgba(95,107,74,0.18); }
+
+  /* FAQ sits on bone */
+  .faq { background: var(--bone); }
+
+  /* Hero: wine over olive, the gradient the moodboard opens with */
+  .hero::after {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(164,82,94,0.16), transparent 58%),
+      radial-gradient(ellipse at 15% 90%, rgba(61,70,49,0.42), transparent 60%),
+      linear-gradient(180deg, rgba(74,18,32,0.26) 0%, rgba(74,18,32,0.90) 100%);
+  }
+
+  /* Act cards: Act I leans sage and ivory, Act II leans burgundy, per the moodboard */
+  .act-card[data-act="court"] { border-color: rgba(168,176,150,0.34); }
+  .act-card[data-act="court"] .act-roman,
+  .act-card[data-act="court"] .act-meta strong { color: var(--sage); }
+  .act-card[data-act="court"] .act-divider { background: linear-gradient(90deg, var(--sage), transparent); }
+  .act-card[data-act="august"] { border-color: rgba(164,82,94,0.38); }
+  .act-card[data-act="august"] .act-roman { color: var(--brass-soft); }
+  .act-card[data-act="august"] .act-divider { background: linear-gradient(90deg, var(--rosewood), transparent); }
+
+  /* Two cards now, not three: keep them centred and generous */
+  .act-grid {
+    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    max-width: 920px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* The order of the day inside the August card */
+  .act-schedule {
+    list-style: none;
+    margin: 1.2rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+  .act-schedule li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.9rem;
+    font-size: 0.82rem;
+    color: rgba(245,240,230,0.72);
+    line-height: 1.5;
+  }
+  .act-schedule .ord {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: var(--brass-soft);
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+
+  .acts-intro {
+    max-width: 520px;
+    margin: 1.1rem auto 0;
+    color: rgba(245,240,230,0.62);
+    font-size: 1rem;
+    line-height: 1.7;
+    text-align: center;
+  }
+
+  /* Act cards need to lift off the wine background now that both share it */
+  .act-grid {
+    gap: 1.6rem;
+    background: transparent;
+    overflow: visible;
+  }
+  .act-card {
+    background: linear-gradient(170deg, rgba(115,32,47,0.40) 0%, rgba(74,18,32,0.78) 100%);
+    border: 1px solid rgba(245,240,230,0.10);
+    border-radius: 10px;
+    padding: 2.8rem 2.2rem 3rem;
+  }
+  .act-card:hover {
+    background: linear-gradient(170deg, rgba(115,32,47,0.56) 0%, rgba(74,18,32,0.84) 100%);
+  }
+  .act-meta {
+    margin-top: 1.6rem;
+    padding-top: 1.3rem;
+    border-top: 1px solid rgba(245,240,230,0.10);
+    gap: 0.5rem;
+    line-height: 1.5;
+  }
+  .act-schedule { margin: 1.5rem 0 0; }
+
+  /* Anchor links shouldn't tuck headings under the fixed nav */
+  section[id] { scroll-margin-top: 96px; }
+
+  /* Cards size to their own content rather than stretching to the tallest */
+  .act-grid { align-items: start; }
+
+  /* Keep the scroll cue clear of the music button on small screens */
+  @media (max-width: 600px) {
+    .hero-scroll { bottom: 5.6rem; }
+  }
+
+  /* ============================================================
+     BOTANICALS
+     One SVG sprite at the top of index.html, reused everywhere.
+     Colours come from the moodboard: sage and olive foliage,
+     rosewood and burgundy blooms, brass for the fine lines.
+     ============================================================ */
+
+  .bot-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+  /* Shared drawing styles, overridden per placement */
+  .bot-stem { fill: none; stroke: var(--olive); stroke-width: 1.6; stroke-linecap: round; }
+  .bot-leaf path { fill: var(--sage); }
+  .bot-bud { fill: var(--rosewood); }
+  .bot-draw path { fill: none; stroke: var(--rosewood); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .bot-petal ellipse { fill: var(--rosewood); opacity: 0.9; }
+  .bot-heart { fill: var(--brass); }
+
+  /* --- Full ornament: line, sprig, bloom, sprig, line --- */
+  .bot-rule {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    margin: 1.8rem auto 0;
+    max-width: 440px;
+  }
+  .bot-rule-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(176,141,87,0.55));
+  }
+  .bot-rule-line:last-child {
+    background: linear-gradient(90deg, rgba(176,141,87,0.55), transparent);
+  }
+  .bot-rule-sprig { width: 62px; height: 31px; flex-shrink: 0; }
+  .bot-rule-sprig.flip { transform: scaleX(-1); }
+  .bot-rule-bloom { width: 24px; height: 24px; flex-shrink: 0; }
+
+  /* --- Small ornament: short rules either side of a rose --- */
+  .bot-mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9rem;
+    margin: 1.6rem auto 0;
+  }
+  .bot-mark-line {
+    width: 54px;
+    height: 1px;
+    background: rgba(176,141,87,0.5);
+  }
+  .bot-mark-rose { width: 26px; height: 26px; flex-shrink: 0; }
+
+  /* --- Corner branches: large, faint, decorative only --- */
+  .bot-corner {
+    position: absolute;
+    width: clamp(180px, 22vw, 320px);
+    height: clamp(162px, 20vw, 288px);
+    pointer-events: none;
+    opacity: 0.22;
+    z-index: 0;
+  }
+  .bot-corner-tl { top: -1.5rem; left: -2.5rem; }
+  .bot-corner-tr { top: -1.5rem; right: -2.5rem; transform: scaleX(-1); }
+  .bot-corner-bl { bottom: -2rem; left: -2.5rem; transform: scaleY(-1); }
+  .bot-corner-br { bottom: -2rem; right: -2.5rem; transform: scale(-1, -1); }
+
+  /* Sections need to clip and stack their corner branches */
+  .story, .party, .gallery, .registry, .rsvp, .guestbook {
+    position: relative;
+    overflow: hidden;
+  }
+  .section-inner, .rsvp-wrap, .faq-wrap { position: relative; z-index: 1; }
+
+  /* On the dark registry the foliage reads as a watermark */
+  .registry .bot-corner { opacity: 0.16; }
+
+  /* --- Botanicals behind the envelope on the opening screen --- */
+  .bot-gate {
+    position: absolute;
+    width: clamp(190px, 30vw, 330px);
+    height: clamp(171px, 27vw, 297px);
+    opacity: 0.30;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .bot-gate .bot-stem { stroke: var(--sage); }
+  .bot-gate .bot-leaf path { fill: var(--sage); }
+  .bot-gate .bot-bud { fill: var(--rose-soft); }
+  .bot-gate-left { top: 8%; left: 2%; }
+  .bot-gate-right { top: 8%; right: 2%; transform: scaleX(-1); }
+  @media (max-width: 700px) {
+    .bot-gate { opacity: 0.22; }
+    .bot-gate-left { top: 4%; left: -8%; }
+    .bot-gate-right { top: 4%; right: -8%; }
+  }
+
+  /* A rose stamped at the top of the invitation card */
+  .letter-bloom {
+    width: 30px;
+    height: 30px;
+    display: block;
+    margin: 0 auto 0.5rem;
+  }
+  .letter-bloom .bot-draw path { stroke: var(--burgundy); stroke-width: 2.4; }
+
+  /* Footer ornament on wine */
+  .footer-bot { margin: 0 auto 1.6rem; max-width: 360px; }
+  .footer-bot .bot-rule-line { background: linear-gradient(90deg, transparent, rgba(212,180,131,0.45)); }
+  .footer-bot .bot-rule-line:last-child { background: linear-gradient(90deg, rgba(212,180,131,0.45), transparent); }
+  .footer-bot .bot-stem { stroke: var(--sage); }
+  .footer-bot .bot-leaf path { fill: var(--sage); opacity: 0.85; }
+  .footer-bot .bot-bud { fill: var(--rose-soft); }
+  .footer-bot .bot-petal ellipse { fill: var(--rose-soft); }
+
+  /* Ornaments on the dark acts section */
+  .acts .bot-mark-line { background: rgba(212,180,131,0.45); }
+  .acts .bot-draw path { stroke: var(--rose-soft); }
+
+  /* ============================================================
+     WEDDING PARTY — roster layout
+     ============================================================ */
+  .party-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .party-person {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    grid-template-areas: "mark name" "mark role";
+    align-items: center;
+    column-gap: 1.1rem;
+    padding: 0.95rem 0.9rem;
+    border-bottom: 1px solid rgba(95,107,74,0.16);
+    border-radius: 6px;
+    transition: background 0.35s ease, transform 0.35s cubic-bezier(0.16,1,0.3,1);
+  }
+  .party-person:last-child { border-bottom: none; }
+  .party-person:hover {
+    background: rgba(168,176,150,0.14);
+    transform: translateX(4px);
+  }
+  .person-mark {
+    grid-area: mark;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--olive-deep);
+    background: linear-gradient(140deg, rgba(168,176,150,0.55), rgba(232,223,206,0.75));
+    border: 1px solid rgba(176,141,87,0.38);
+  }
+  .person-name {
+    grid-area: name;
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .person-role {
+    grid-area: role;
+    font-size: 0.64rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin-top: 0.2rem;
+  }
+  /* A person with no role title shouldn't leave a gap under their name */
+  .party-person:not(.lead) { grid-template-areas: "mark name"; }
+
+  /* Chief bridesmaid and best man */
+  .party-person.lead {
+    background: linear-gradient(135deg, rgba(164,82,94,0.10), rgba(168,176,150,0.10));
+    border: 1px solid rgba(164,82,94,0.22);
+    margin-bottom: 0.5rem;
+    padding: 1.1rem 0.9rem;
+  }
+  .party-person.lead .person-mark {
+    background: linear-gradient(140deg, var(--rosewood), var(--burgundy));
+    color: var(--brass-soft);
+    border-color: rgba(176,141,87,0.5);
+  }
+  .party-person.lead .person-name { font-size: 1.22rem; }
+
+  .party-col-label {
+    font-size: 1.15rem;
+    margin-bottom: 1.2rem;
+    text-align: left;
+    padding-left: 0.9rem;
+    position: relative;
+  }
+  .party-col-label::after {
+    content: '';
+    display: block;
+    width: 46px;
+    height: 1px;
+    background: var(--brass);
+    opacity: 0.6;
+    margin-top: 0.6rem;
+  }
+  @media (max-width: 800px) {
+    .party-col-label { text-align: left; }
+  }
+
+  /* ============================================================
+     IVORY REBALANCE
+     The moodboard runs ivory to burgundy, so ivory should be the
+     ground the page sits on and burgundy the punctuation.
+     Dark blocks are now the hero, the save-the-dates and the footer.
+     ============================================================ */
+
+  /* Washes dialled right back so ivory reads as ivory, not beige */
+  .story {
+    background:
+      radial-gradient(ellipse at 8% 0%, rgba(168,176,150,0.10), transparent 52%),
+      var(--ivory);
+  }
+  .party {
+    background:
+      radial-gradient(ellipse at 92% 8%, rgba(168,176,150,0.09), transparent 54%),
+      var(--ivory);
+  }
+  .guestbook {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(168,176,150,0.10), transparent 58%),
+      var(--ivory);
+  }
+  .gallery { background: var(--ivory); }
+  .faq { background: var(--ivory); }
+  .faq-item { border-bottom-color: rgba(95,107,74,0.18); }
+
+  /* Hero: let the photograph through instead of drowning it in wine */
+  .hero-bg { filter: saturate(0.95) brightness(0.86); }
+  .hero::after {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(164,82,94,0.12), transparent 58%),
+      radial-gradient(ellipse at 15% 92%, rgba(61,70,49,0.30), transparent 60%),
+      linear-gradient(180deg, rgba(74,18,32,0.14) 0%, rgba(74,18,32,0.78) 100%);
+  }
+
+  /* Registry moves onto ivory: burgundy outlines, brass links */
+  .registry {
+    background:
+      radial-gradient(ellipse at 88% 4%, rgba(164,82,94,0.08), transparent 55%),
+      var(--ivory);
+  }
+  .registry-head .eyebrow { color: var(--brass); }
+  .registry-head h2 { color: var(--wine); }
+  .registry-head p { color: rgba(36,27,25,0.66); }
+  .registry .bot-corner { opacity: 0.20; }
+  .reg-card {
+    background: rgba(232,223,206,0.42);
+    border: 1px solid rgba(115,32,47,0.20);
+  }
+  .reg-card:hover {
+    border-color: var(--burgundy);
+    background: rgba(232,223,206,0.68);
+  }
+  .reg-card h3 { color: var(--wine); }
+  .reg-card p { color: rgba(36,27,25,0.62); }
+  .reg-btn { color: var(--burgundy); border-bottom-color: var(--brass); }
+
+  /* Guestbook notes sit on the lightest ivory */
+  .gb-note { background: rgba(255,255,255,0.45); }
+
+  /* Ornament tuning */
+  .bot-mark-rose { width: 34px; height: 34px; }
+  .bot-mark-rose .bot-draw path { stroke-width: 2.8; }
+  .bot-rule-bloom { width: 26px; height: 26px; }
+
+  /* The registry heading carries its own bottom spacing, so the
+     ornament needs room before the cards */
+  .registry-head p { margin-bottom: 1.4rem; }
+  .registry-head .bot-rule { margin-bottom: 2.8rem; }
+  .rsvp .bot-mark { margin-bottom: 2.4rem; }
+
+  /* Lift the gate foliage so sage reads as green on burgundy */
+  .bot-gate { opacity: 0.42; }
+  .bot-gate .bot-leaf path { fill: #B9C0A6; }
+  .bot-gate .bot-stem { stroke: #9BA68A; }

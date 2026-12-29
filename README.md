@@ -22,15 +22,24 @@ theaniakors/
 
 ## Where to edit things
 - **Text content** (names, dates, wedding party, FAQ answers, registry links) → `index.html`
-- **Colors, fonts, spacing, animations** → `style.css` (color palette is defined at the very top under `:root`)
+- **Wedding party names and roles** → the `party-list` blocks in `index.html`. Add a person by copying one `<li class="party-person">` and changing the initial and the name. Give someone a title by adding `lead` to the class and a `<span class="person-role">` line
+- **The envelope opener** (letter wording, the B&D monogram on the seal, the hint text) → the `#loader` block at the top of `index.html`
+- **Colors, fonts, spacing, animations** → `style.css` (the Ivory to Burgundy palette is defined at the very top under `:root`; the old plum/rose/gold names are kept as aliases so older rules still work)
+- **The envelope animation** (flap, seal, letter rise) → the "Envelope opener" block near the top of `style.css`
+- **Florals** → the `<svg class="bot-defs">` sprite at the top of `index.html` holds four shapes: `bot-sprig`, `bot-rose`, `bot-bloom` and `bot-branch`. Drop one anywhere with `<svg class="..."><use href="#bot-sprig"></use></svg>`. Colours and placements live in the BOTANICALS block in `style.css`
 - **Countdown dates, RSVP/guestbook behavior, interactions** → `script.js`
 - **Background music** → replace `assets/wedding-song.mp3` with another file of the same name, or update the `src` path in the `<audio>` tag in `index.html`
 - **Photos** → replace the files inside `assets/photos/` if you want to swap in new images, while keeping the same filenames for the existing layout
 
 ## Notes
-- The RSVP form and guestbook currently only work *within a single browser session* — refreshing the page resets them. They are not yet connected to a database, so responses aren't saved anywhere permanent. Let me know if you want that made functional.
-- Gallery images now use the uploaded wedding photos.
-- Wedding party cards now use photo portraits instead of initials.
+- The landing page is now an envelope with a burgundy wax seal. Clicking the seal starts the music, opens the flap, lifts the invitation out, and hands over to the page. The page is locked from scrolling until the seal is broken.
+- The palette follows the Ivory to Burgundy moodboard: ivory, bone, sage, olive, deep olive, rosewood, burgundy and deep wine, with brass as the only metal.
+- Dates: court wedding Saturday 20 March 2027, then igba nkwu, white wedding and reception all on Saturday 14 August 2027 at one venue in Lagos.
+- The RSVP form and guestbook currently only work *within a single browser session* — refreshing the page resets them. They are not yet connected to a database, so responses aren't saved anywhere permanent.
+- The wedding party is a roster of names with initial medallions, not photos. Amara Okoye and Steve get the lead treatment as Chief Bridesmaid and Best Man.
+- Florals run through the page: branches behind the envelope, watermark branches in the corners of the story, party, registry, RSVP and guestbook sections, and sprig ornaments under the section headings and in the footer.
+- Still placeholder: registry links, both venue names, and wedding party photos if you decide you want them.
+- Gallery images use the uploaded wedding photos, but photo-03 repeats across four tiles and photos 06 to 12 are unused.
 
 ## Deployment
 - **Netlify**: drag and drop the whole folder, or connect the repo and use the included `netlify.toml`.

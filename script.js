@@ -1,6 +1,11 @@
-// Loader / start gate
+// Envelope gate
 const loader = document.getElementById('loader');
-const startButton = document.getElementById('startButton');
+const envelope = document.getElementById('envelope');
+const envSeal = document.getElementById('envSeal');
+const envHint = document.getElementById('envHint');
+
+// Hold the page still until the seal is broken
+document.body.classList.add('gate-locked');
 
 // Custom thread cursor
 const dot = document.getElementById('threadDot');
@@ -26,6 +31,7 @@ document.querySelectorAll('a, button, .g-item, .event-chip, .faq-q, .party-card'
 
 // Easter egg: click anywhere spawns a small heart
 document.addEventListener('click', (e) => {
+  if (document.body.classList.contains('gate-locked')) return;
   if (e.target.closest('button, a, input, textarea, select, .g-item, .event-chip, .faq-q')) return;
   const heart = document.createElement('div');
   heart.className = 'egg-heart';
@@ -211,8 +217,12 @@ let experienceStarted = false;
 async function startExperience() {
   if (experienceStarted) return;
   experienceStarted = true;
-  startButton.classList.add('loading');
-  startButton.setAttribute('aria-busy', 'true');
+
+  // Break the seal and open the flap straight away
+  envelope.classList.add('opened');
+  envHint.classList.add('gone');
+
+  // Start the music on the same gesture, so autoplay policies allow it
   try {
     bgAudio.muted = false;
     await bgAudio.play();
@@ -224,19 +234,32 @@ async function startExperience() {
       await bgAudio.play();
       musicOn = true;
       document.getElementById('musicToggle').classList.remove('paused');
-      window.setTimeout(() => {
-        bgAudio.muted = false;
-      }, 120);
+      window.setTimeout(() => { bgAudio.muted = false; }, 120);
     } catch (fallbackErr) {
       bgAudio.muted = false;
       musicOn = false;
       document.getElementById('musicToggle').classList.add('paused');
     }
   }
-  loader.classList.add('hide');
+
+  // Let the letter rise, then lift the whole thing away and hand over to the page
+  window.setTimeout(() => envelope.classList.add('lifting'), 1500);
+  window.setTimeout(() => {
+    loader.classList.add('hide');
+    document.body.classList.remove('gate-locked');
+  }, 2150);
+  window.setTimeout(() => {
+    loader.style.display = 'none';
+  }, 3300);
 }
 
-startButton.addEventListener('click', startExperience);
+envSeal.addEventListener('click', startExperience);
+envSeal.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    startExperience();
+  }
+});
 
 function toggleMusic() {
   musicOn = !musicOn;
