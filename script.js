@@ -2,7 +2,7 @@ const calmMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 // Envelope gate
 const loader = document.getElementById('loader');
-const envelope = document.getElementById('envelope');
+const envelope = document.getElementById('invStage');
 const envSeal = document.getElementById('envSeal');
 const envHint = document.getElementById('envHint');
 
@@ -225,6 +225,7 @@ async function startExperience() {
   // Break the seal and open the flap straight away
   envelope.classList.add('opened');
   envHint.classList.add('gone');
+  window.setTimeout(() => loader.classList.add('parting'), 520);
 
   // Start the music on the same gesture, so autoplay policies allow it
   try {
@@ -247,15 +248,14 @@ async function startExperience() {
   }
 
   // Let the letter rise, then lift the whole thing away and hand over to the page
-  window.setTimeout(() => envelope.classList.add('lifting'), 1500);
   window.setTimeout(() => {
     loader.classList.add('hide');
     document.body.classList.remove('gate-locked');
-  }, 2150);
+  }, 2000);
   window.setTimeout(() => {
     loader.style.display = 'none';
     sowPetals();
-  }, 3300);
+  }, 3200);
 }
 
 envSeal.addEventListener('click', startExperience);
@@ -407,3 +407,34 @@ function markTick(el, value) {
   void el.offsetWidth;
   el.classList.add('tick');
 }
+
+/* --- Copy a palette code to the clipboard --- */
+document.querySelectorAll('.swatch').forEach(swatch => {
+  swatch.addEventListener('click', async () => {
+    const hex = swatch.getAttribute('data-hex');
+    try {
+      await navigator.clipboard.writeText(hex);
+    } catch (err) {
+      // Older browsers, and pages opened straight from the file system
+      const field = document.createElement('textarea');
+      field.value = hex;
+      field.setAttribute('readonly', '');
+      field.style.position = 'fixed';
+      field.style.opacity = '0';
+      document.body.appendChild(field);
+      field.select();
+      try { document.execCommand('copy'); } catch (fallbackErr) { /* nothing more to try */ }
+      field.remove();
+    }
+    document.querySelectorAll('.swatch.copied').forEach(s => s.classList.remove('copied'));
+    swatch.classList.add('copied');
+    window.setTimeout(() => swatch.classList.remove('copied'), 1800);
+  });
+});
+
+/* The palette swatches arrive one by one like the other lists */
+document.querySelectorAll('.swatch-grid, .day-palettes').forEach(box => {
+  box.classList.add('stagger');
+  Array.from(box.children).forEach((child, i) => child.style.setProperty('--i', i));
+  motionIO.observe(box);
+});
