@@ -5,6 +5,32 @@ const loader = document.getElementById('loader');
 const envelope = document.getElementById('invStage');
 const envSeal = document.getElementById('envSeal');
 const envHint = document.getElementById('envHint');
+let experienceStarted = false;
+
+function startExperience() {
+  if (experienceStarted) return;
+  experienceStarted = true;
+  envHint.classList.add('gone');
+  if (calmMotion) {
+    loader.classList.add('hide');
+    document.body.classList.remove('gate-locked');
+    window.setTimeout(() => { loader.style.display = 'none'; }, 40);
+    return;
+  }
+  envelope.classList.add('opened');
+  window.setTimeout(() => loader.classList.add('parting'), 520);
+  window.setTimeout(() => {
+    loader.classList.add('hide');
+    document.body.classList.remove('gate-locked');
+  }, 2000);
+  window.setTimeout(() => {
+    loader.style.display = 'none';
+    sowPetals();
+  }, 3200);
+}
+
+
+envSeal.addEventListener('click', startExperience);
 
 // Hold the page still until the seal is broken
 document.body.classList.add('gate-locked');
@@ -150,11 +176,36 @@ setInterval(updateCountdowns, 60000);
 
 // RSVP chips
 document.querySelectorAll('[data-chip]').forEach(chip => {
-  chip.addEventListener('click', () => chip.classList.toggle('active'));
+  chip.addEventListener('click', () => {
+    const active = chip.classList.toggle('active');
+    chip.setAttribute('aria-pressed', String(active));
+    const status = document.getElementById('rsvpStatus');
+    if (status) status.textContent = '';
+    updateSelectedEvents();
+  });
 });
 
+function updateSelectedEvents() {
+  const selected = Array.from(document.querySelectorAll('.event-chip.active'));
+  const detail = document.getElementById('selectedEventDetails');
+  const copy = {
+    'Court Wedding': 'Saturday, March 20, 2027, 9:00 AM, Lagos; venue to be confirmed.',
+    'Igba Nkwu': 'Saturday, August 14, 2027, 10:00 AM, Lagos; venue to be confirmed. Igba Nkwu, white wedding and reception follow on the same day.'
+  };
+  detail.textContent = selected.length ? selected.map(chip => {
+    const key = chip.textContent.includes('Court Wedding') ? 'Court Wedding' : 'Igba Nkwu';
+    return copy[key];
+  }).join(' ') : 'Select only the celebration or celebrations named on your invitation.';
+}
 function submitRSVP(e) {
   e.preventDefault();
+  const status = document.getElementById('rsvpStatus');
+  if (!document.querySelector('.event-chip.active')) {
+    status.textContent = 'Choose the celebration or celebrations you plan to attend.';
+    document.querySelector('[data-chip]').focus();
+    return;
+  }
+  document.getElementById('rsvpSelectedEvents').textContent = 'Selected: ' + Array.from(document.querySelectorAll('.event-chip.active')).map(chip => chip.textContent.trim()).join(' and ');
   document.getElementById('rsvpForm').style.display = 'none';
   document.getElementById('rsvpConfirm').classList.add('show');
 }
@@ -165,9 +216,16 @@ function submitGuestbook(e) {
   const name = document.getElementById('gbName').value;
   const msg = document.getElementById('gbMsg').value;
   const wall = document.getElementById('gbWall');
+  const empty = wall.querySelector('.gb-empty');
+  if (empty) empty.remove();
   const note = document.createElement('div');
   note.className = 'gb-note';
-  note.innerHTML = `<p>"${msg}"</p><div class="gb-from">— ${name}</div>`;
+  const message = document.createElement('p');
+  message.textContent = String.fromCharCode(0x201c) + msg + String.fromCharCode(0x201d);
+  const byline = document.createElement('div');
+  byline.className = 'gb-from';
+  byline.textContent = String.fromCharCode(0x2014) + ' ' + name;
+  note.append(message, byline);
   note.classList.add('just-added');
   note.style.setProperty('--i', 0);
   wall.prepend(note);
@@ -179,8 +237,15 @@ function submitGuestbook(e) {
 function toggleFaq(el) {
   const item = el.parentElement;
   const wasOpen = item.classList.contains('open');
-  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
-  if (!wasOpen) item.classList.add('open');
+  document.querySelectorAll('.faq-item').forEach(i => {
+    i.classList.remove('open');
+    const button = i.querySelector('.faq-q');
+    if (button) button.setAttribute('aria-expanded', 'false');
+  });
+  if (!wasOpen) {
+    item.classList.add('open');
+    el.setAttribute('aria-expanded', 'true');
+  }
 }
 
 // Lightbox
@@ -188,19 +253,56 @@ const lightbox = document.getElementById('lightbox');
 const lightboxImage = document.getElementById('lightboxImage');
 const lightboxCaption = document.getElementById('lightboxCaption');
 
-function openLightbox(src, caption) {
-  if (lightboxImage && src) {
-    lightboxImage.src = src;
-    lightboxImage.alt = caption || 'Wedding photo';
-  }
-  if (lightboxCaption) {
-    lightboxCaption.textContent = caption || '';
-  }
-  lightbox.classList.add('open');
+const galleryItems = Array.from(document.querySelectorAll('.g-item'));
+let activeGalleryIndex = 0;
+let lightboxOpener = null;
+function showGalleryItem(index) {
+  if (!galleryItems.length) return;
+  activeGalleryIndex = (index + galleryItems.length) % galleryItems.length;
+  const item = galleryItems[activeGalleryIndex];
+  const image = item.querySelector('img');
+  lightboxImage.src = image.src;
+  lightboxImage.alt = image.alt;
+  lightboxCaption.textContent = image.alt;
 }
-
+galleryItems.forEach((item, index) => item.addEventListener('click', () => {
+  lightboxOpener = item;
+  activeGalleryIndex = index;
+  showGalleryItem(index);
+  lightbox.classList.add('open');
+  lightbox.setAttribute('aria-hidden', 'false');
+  document.querySelector('.lightbox-close').focus();
+}));
+document.querySelector('.lightbox-prev').addEventListener('click', (event) => { event.stopPropagation(); showGalleryItem(activeGalleryIndex - 1); });
+document.querySelector('.lightbox-next').addEventListener('click', (event) => { event.stopPropagation(); showGalleryItem(activeGalleryIndex + 1); });
+let slideshowTimer = null;
+const slideshowButton = document.querySelector('.lightbox-play');
+slideshowButton.addEventListener('click', (event) => {
+  event.stopPropagation();
+  if (slideshowTimer) {
+    clearInterval(slideshowTimer);
+    slideshowTimer = null;
+    slideshowButton.textContent = 'Play slideshow';
+    slideshowButton.setAttribute('aria-label', 'Start slideshow');
+  } else {
+    showGalleryItem(activeGalleryIndex + 1);
+    slideshowTimer = window.setInterval(() => showGalleryItem(activeGalleryIndex + 1), 4500);
+    slideshowButton.textContent = 'Pause slideshow';
+    slideshowButton.setAttribute('aria-label', 'Pause slideshow');
+  }
+});
+function openLightbox(src, caption) {
+  if (lightboxImage && src) { lightboxImage.src = src; lightboxImage.alt = caption || 'Wedding photo'; }
+  if (lightboxCaption) lightboxCaption.textContent = caption || '';
+  lightbox.classList.add('open');
+  lightbox.setAttribute('aria-hidden', 'false');
+}
 function closeLightbox() {
   lightbox.classList.remove('open');
+  lightbox.setAttribute('aria-hidden', 'true');
+  if (lightboxOpener) lightboxOpener.focus();
+  if (slideshowTimer) { clearInterval(slideshowTimer); slideshowTimer = null; }
+  if (slideshowButton) { slideshowButton.textContent = 'Play slideshow'; slideshowButton.setAttribute('aria-label', 'Start slideshow'); }
   if (lightboxImage) {
     lightboxImage.removeAttribute('src');
     lightboxImage.alt = '';
@@ -209,66 +311,31 @@ function closeLightbox() {
 }
 
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closeLightbox();
+  if (lightbox.classList.contains('open')) {
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') showGalleryItem(activeGalleryIndex - 1);
+    if (e.key === 'ArrowRight') showGalleryItem(activeGalleryIndex + 1);
+    if (e.key === 'Tab') {
+      const controls = Array.from(lightbox.querySelectorAll('button')).filter(button => !button.disabled);
+      const first = controls[0], last = controls[controls.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  }
 });
 
 // Music toggle
 const bgAudio = document.getElementById('bgAudio');
 bgAudio.volume = 0.45;
 let musicOn = false;
-let experienceStarted = false;
 
-async function startExperience() {
-  if (experienceStarted) return;
-  experienceStarted = true;
-
-  // Break the seal and open the flap straight away
-  envelope.classList.add('opened');
-  envHint.classList.add('gone');
-  window.setTimeout(() => loader.classList.add('parting'), 520);
-
-  // Start the music on the same gesture, so autoplay policies allow it
-  try {
-    bgAudio.muted = false;
-    await bgAudio.play();
-    musicOn = true;
-    document.getElementById('musicToggle').classList.remove('paused');
-  } catch (err) {
-    try {
-      bgAudio.muted = true;
-      await bgAudio.play();
-      musicOn = true;
-      document.getElementById('musicToggle').classList.remove('paused');
-      window.setTimeout(() => { bgAudio.muted = false; }, 120);
-    } catch (fallbackErr) {
-      bgAudio.muted = false;
-      musicOn = false;
-      document.getElementById('musicToggle').classList.add('paused');
-    }
-  }
-
-  // Let the letter rise, then lift the whole thing away and hand over to the page
-  window.setTimeout(() => {
-    loader.classList.add('hide');
-    document.body.classList.remove('gate-locked');
-  }, 2000);
-  window.setTimeout(() => {
-    loader.style.display = 'none';
-    sowPetals();
-  }, 3200);
-}
-
-envSeal.addEventListener('click', startExperience);
-envSeal.addEventListener('keydown', (e) => {
-  if (e.key === 'Enter' || e.key === ' ') {
-    e.preventDefault();
-    startExperience();
-  }
-});
 
 function toggleMusic() {
   musicOn = !musicOn;
-  document.getElementById('musicToggle').classList.toggle('paused', !musicOn);
+  const musicButton = document.getElementById('musicToggle');
+  musicButton.classList.toggle('paused', !musicOn);
+  musicButton.setAttribute('aria-pressed', String(musicOn));
+  musicButton.setAttribute('aria-label', musicOn ? 'Pause background music' : 'Play background music');
   if (musicOn) {
     bgAudio.play().catch(() => {});
   } else {
