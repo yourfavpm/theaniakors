@@ -2330,7 +2330,7 @@ section { padding: clamp(4rem, 8vw, 8rem) clamp(1.15rem, 5vw, 5.5rem); }
 .bot-bud,.bot-petal ellipse { fill: var(--burgundy); }
 .bot-mark-line,.bot-rule-line { background: var(--brass); }
 
-/* Opening remains the first page experience, with a clear, quiet skip. */
+/* The embroidered invitation remains the required opening. */
 .wax::before { content:''; position:absolute; inset:9%; border-radius:50%; pointer-events:none; background:linear-gradient(115deg,transparent 35%,rgba(249,225,173,.2) 49%,transparent 62%); transform:translateX(-100%) rotate(10deg); animation:sealGleam 5.5s ease-in-out infinite; mix-blend-mode:screen; }
 @keyframes sealGleam { 0%,52% { transform:translateX(-100%) rotate(10deg); } 76%,100% { transform:translateX(100%) rotate(10deg); } }
 
@@ -2559,3 +2559,12 @@ footer::after { right:-175px;bottom:-145px; box-shadow:-18px -18px 0 -16px #D9C6
 .faq-q:focus-visible,.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible,.gb-form input:focus-visible,.gb-form textarea:focus-visible { outline:2px solid var(--burgundy); outline-offset:3px; }
 .nav-mark { text-decoration:none; }
 .gb-form label { display:block; margin:.3rem 0 .45rem; color:var(--olive); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; }
+/* The invitation itself points gently to the seal. */
+.inv-hint { top:calc(46% + clamp(112px,15vw,176px)); bottom:auto; display:flex; flex-direction:column; align-items:center; gap:.28rem; letter-spacing:.2em; }
+.inv-hint small { margin-top:.15rem; letter-spacing:.12em; text-transform:none; }
+.seal-hint-arrow { display:block; margin-bottom:.08rem; color:#E6C58A; font-size:1rem; line-height:1; animation:hintNudge 1.8s ease-in-out infinite; }
+@keyframes hintNudge { 0%,100% { transform:translateY(-2px); opacity:.72; } 50% { transform:translateY(3px); opacity:1; } }
+.wax::after { content:''; position:absolute; inset:-9%; border:1px solid rgba(230,197,138,.36); border-radius:50%; pointer-events:none; animation:sealPrompt 2.8s ease-in-out infinite; }
+@keyframes sealPrompt { 0%,100% { transform:scale(.98); opacity:.38; } 50% { transform:scale(1.045); opacity:.9; } }
+.inv-stage.opened .wax::after { animation:none; opacity:0; }
+@media (prefers-reduced-motion:reduce) { .seal-hint-arrow,.wax::after { animation:none!important; } }

@@ -5,12 +5,30 @@ const loader = document.getElementById('loader');
 const envelope = document.getElementById('invStage');
 const envSeal = document.getElementById('envSeal');
 const envHint = document.getElementById('envHint');
+const bgAudio = document.getElementById('bgAudio');
+const musicButton = document.getElementById('musicToggle');
+bgAudio.volume = 0.45;
 let experienceStarted = false;
+let musicOn = false;
+
+function setMusicState(playing) {
+  musicOn = playing;
+  musicButton.classList.toggle('paused', !playing);
+  musicButton.setAttribute('aria-pressed', String(playing));
+  musicButton.setAttribute('aria-label', playing ? 'Pause background music' : 'Play background music');
+}
 
 function startExperience() {
   if (experienceStarted) return;
   experienceStarted = true;
   envHint.classList.add('gone');
+  try {
+    const playback = bgAudio.play();
+    if (playback && typeof playback.then === 'function') playback.then(() => setMusicState(true)).catch(() => setMusicState(false));
+    else setMusicState(true);
+  } catch (error) {
+    setMusicState(false);
+  }
   if (calmMotion) {
     loader.classList.add('hide');
     document.body.classList.remove('gate-locked');
@@ -324,22 +342,19 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-// Music toggle
-const bgAudio = document.getElementById('bgAudio');
-bgAudio.volume = 0.45;
-let musicOn = false;
-
-
+// Music remains user controlled: the seal click or music button starts playback.
 function toggleMusic() {
-  musicOn = !musicOn;
-  const musicButton = document.getElementById('musicToggle');
-  musicButton.classList.toggle('paused', !musicOn);
-  musicButton.setAttribute('aria-pressed', String(musicOn));
-  musicButton.setAttribute('aria-label', musicOn ? 'Pause background music' : 'Play background music');
   if (musicOn) {
-    bgAudio.play().catch(() => {});
-  } else {
     bgAudio.pause();
+    setMusicState(false);
+    return;
+  }
+  try {
+    const playback = bgAudio.play();
+    if (playback && typeof playback.then === 'function') playback.then(() => setMusicState(true)).catch(() => setMusicState(false));
+    else setMusicState(true);
+  } catch (error) {
+    setMusicState(false);
   }
 }
 

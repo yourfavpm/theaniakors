@@ -21,7 +21,7 @@ Then visit `http://localhost:8000`.
 
 ## Current information and limits
 
-- The opening is the embroidered invitation and wax seal. The seal opens without starting audio; the music control is user activated. The intro can be skipped and respects reduced motion.
+- The opening is the embroidered invitation and wax seal. The seal opens without starting audio; the music control is user activated. The seal is required to enter, and the opening respects reduced motion.
 - The two celebrations are the Court Wedding on March 20, 2027 at 9:00 AM and the Igba Nkwu, White Wedding and Reception on August 14, 2027 at 10:00 AM. Both are in Lagos. Venues are still to be confirmed.
 - The wedding party names and roles are included. No wedding-party portraits were supplied, so the page uses initials.
 - The gallery uses distinct supplied couple photographs and two supplied Daniel portraits. The story uses supplied couple photos in later chapters; no childhood or reconnection photos were supplied.
